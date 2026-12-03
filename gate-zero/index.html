@@ -94,10 +94,10 @@ section.work { padding: 5rem 0; }
 /* Sky-field divider, the monumental gate */
 .divider {
         background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 55%, var(--sky-deep) 100%);
-        padding: 4.5rem 1.5rem;
+        padding: 2.8rem 1.5rem;
         text-align: center;
       }
-.divider .mark-grand { width: min(68vw, 30rem); height: auto; margin: 0 auto; }
+.divider .mark-grand { width: min(38vw, 11rem); height: auto; margin: 0 auto; }
 /* How it works */
 .steps { counter-reset: step; }
 .step { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.6rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
@@ -198,7 +198,7 @@ section.work figure.framed { margin-top: 2.6rem; margin-bottom: 2.6rem; }
 .step { padding: 2.2rem 0; }
 .faq .qa { padding: 1.9rem 0; }
 .divider { padding: 2.8rem 1.5rem; }
-.divider .mark-grand { width: min(52vw, 30rem); }
+.divider .mark-grand { width: min(38vw, 11rem); }
       }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
@@ -244,7 +244,11 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
         display: flex; align-items: center; justify-content: center;
         background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 55%, var(--sky-deep) 100%);
       }
-.slot-standin .slot-mark { width: min(26%, 8.5rem); height: auto; object-fit: contain; }
+.slot-standin .slot-mark { width: 8.5rem; max-width: 70%; height: auto; object-fit: contain; }
+/* Mark divider standings: the box fits the mark, the mark sits small and centred */
+figure.framed:has(> .slot-standin) { max-width: 15rem; margin-left: auto; margin-right: auto; }
+.slot-frame.slot-standin { padding: 1.75rem 1rem; }
+.video-slot .slot-frame.slot-standin { aspect-ratio: auto; height: auto; }
 .contact-panel { max-width: 52rem; margin: 2.6rem auto 0; }
 .contact-inner { background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 55%, var(--sky-deep) 100%); padding: 2.4rem 2rem; text-align: center; }
 .contact-inner p { font-size: 1.125rem; color: var(--ink-deep); margin: 0; }
