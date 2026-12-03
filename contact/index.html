@@ -63,8 +63,69 @@
 .cta:hover { background: var(--ink-deep); }
 .cta.on-ink { background: var(--ivory); color: var(--ink); }
 </style>
+<!-- fyw-tabs-style:start -->
+<style>
+/* Follow Your Will tab bar. One component, identical on every page.
+   Reconciled 2026-12-03 to the design desk's Tab Bar and Hero Spec
+   (Vulcan, 2026-12-03), whose one-system rule governs the bar's styling
+   and structure: Gate Sky ground edge to edge, a 3px Gate Gold rule
+   along the bottom edge, the wordmark at the left (the mark placed
+   from the file of record, clipped to a circle, still), tabs in Inter
+   and Gate Ink, the active tab marked by a 3px gold underline only
+   (no fill, no gold text), the bar pinned at the top at full size on
+   scroll. Will's loud correction (2026-12-03 ~13:44 CT) governs the
+   tabs' size where the spec's quieter numbers and loud conflict:
+   20px Inter at weight 700 on desktop, targets the full height of the
+   bar, so the bar reads unmistakably as the page's main navigation.
+   On phone the bar takes its two rows (the wordmark row, then the
+   tabs); the seven house tabs wrap at full loud size inside the tab
+   row, nothing hidden, no hamburger, no sideways scroll. Every tab
+   stands identical in form; the only distinction any tab carries is
+   .is-current, the marking for the page a reader stands on. */
+.fyw-tabs,.fyw-tabs *{box-sizing:border-box}
+.fyw-tabs{position:sticky;top:0;z-index:60;margin:0;padding:0;background:#6EC1E8;border-bottom:3px solid #C6A15B}
+.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 24px}
+.fyw-brand{display:flex;align-items:center;gap:12px;margin:0;padding:0;text-decoration:none}
+.fyw-brand-mark{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
+.fyw-brand-text{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:#173F5F;white-space:nowrap}
+.fyw-tab-row{display:flex;align-items:stretch;margin-left:auto}
+.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 16px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
+.fyw-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C6A15B;opacity:0}
+.fyw-tab:hover::after{opacity:1}
+.fyw-tab.is-current::after{opacity:1}
+.fyw-tab:focus-visible{outline:2px solid #173F5F;outline-offset:-2px}
+.fyw-brand:focus-visible{outline:2px solid #173F5F;outline-offset:2px}
+@media (max-width:760px){
+  .fyw-tabs-in{flex-wrap:wrap;padding:0 16px;min-height:0}
+  .fyw-brand{height:52px}
+  .fyw-brand-mark{width:28px;height:28px}
+  .fyw-brand-text{font-size:24px}
+  .fyw-tab-row{flex-wrap:wrap;width:100%;margin-left:0}
+  .fyw-tab{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
+}
+</style>
+<!-- fyw-tabs-style:end -->
 </head>
 <body>
+<!-- fyw-tabs:start -->
+<nav class="fyw-tabs" aria-label="Follow Your Will sites">
+  <div class="fyw-tabs-in">
+    <a class="fyw-brand" href="/">
+      <img class="fyw-brand-mark" src="/gate-zero/mark.webp" alt="">
+      <span class="fyw-brand-text">Follow Your Will</span>
+    </a>
+    <div class="fyw-tab-row">
+      <a class="fyw-tab" href="/">Home</a>
+      <a class="fyw-tab" href="/gate-zero/">Gate Zero</a>
+      <a class="fyw-tab" href="/gate-zero/roster/">Program Roster</a>
+      <a class="fyw-tab" href="https://news.followyourwill.com">Unhidden News</a>
+      <a class="fyw-tab" href="https://shop.followyourwill.com">Store</a>
+      <a class="fyw-tab" href="/clips/">Clips</a>
+      <a class="fyw-tab" href="https://wingsofgnosis.com">Wings of Gnosis</a>
+    </div>
+  </div>
+</nav>
+<!-- fyw-tabs:end -->
 <header>
   <h1>Contact us</h1>
   <div class="rule"></div>
