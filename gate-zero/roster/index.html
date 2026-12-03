@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/webp" href="/gate-zero/mark.webp">
+    <title>Gate Zero: Program Roster</title>
+    <meta name="description" content="The Gate Zero program roster: the divisions, the desks under each division, and the role at each desk." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+:root {
+        --sky: #6EC1E8;
+        --sky-highlight: #CDEDF8;
+        --sky-deep: #2E7CB0;
+        --sky-tint: #E4F3FA;
+        --gold: #C6A15B;
+        --gold-soft: #D9BE82;
+        --ink: #173F5F;
+        --ink-deep: #12314B;
+        --ivory: #F7F9FA;
+        --card: #FFFFFF;
+        --line: #D7E5ED;
+        --text-soft: #33566E;
+      }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; margin: 0; }
+p { margin: 0 0 1.15em; }
+p:last-child { margin-bottom: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+.lockup { display: inline-block; text-align: center; }
+.wordmark {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-indent: 0.1em;
+        line-height: 1.2;
+      }
+.lockup .rule { height: 2px; background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft)); margin-top: 0.55rem; }
+section.work { padding: 5rem 0; }
+section.band { background: var(--sky-tint); }
+.sec-head { text-align: center; margin-bottom: 2.8rem; }
+.sec-head h2 { font-size: clamp(1.85rem, 4.6vw, 2.9rem); letter-spacing: 0.02em; }
+.sec-head .rule { width: 5.5rem; height: 2px; background: var(--gold); margin: 1.1rem auto 0; }
+body::before, body::after {
+        content: ""; position: fixed; top: 0; bottom: 0; width: 8px; z-index: 60; pointer-events: none;
+        background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 55%, var(--sky-deep) 100%);
+      }
+body::before { left: 0; border-right: 2px solid var(--gold); }
+body::after { right: 0; border-left: 2px solid var(--gold); }
+.masthead {
+        background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 60%, var(--sky-deep) 100%);
+        border-bottom: 3px solid var(--gold);
+        text-align: center;
+        padding: 1.1rem 1.5rem 1.3rem;
+      }
+.masthead .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--ink); }
+.masthead .brand img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
+.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.06em; line-height: 1.2; }
+.lead { padding: 3.2rem 0 4.5rem; text-align: center; }
+.lead h1 { font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
+.lead .hero-mark { width: min(11rem, 44vw); height: auto; margin: 2.4rem auto 0; }
+.lead .intro { font-size: 1.2rem; max-width: 44rem; margin: 2.6rem auto 0; }
+.div-label { text-align: center; font-size: 1.2rem; max-width: 46rem; margin: -1.2rem auto 2.8rem; }
+.desks { max-width: 52rem; margin: 0 auto; }
+.desk { padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+.desk:first-child { padding-top: 0; }
+.desk:last-child { border-bottom: none; padding-bottom: 0; }
+.desk h3 { font-size: 1.35rem; letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+.desk .desk-label { color: var(--text-soft); margin: 0 0 0.7rem; }
+.desk .role { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; margin: 0; }
+.desk .role .role-name { color: var(--sky-deep); }
+.close {
+        background: var(--ink-deep);
+        color: var(--ivory);
+        text-align: center;
+        padding: 5.5rem 1.5rem 6rem;
+      }
+.close .mark-close { width: 11rem; height: 11rem; margin: 0 auto 2rem; }
+.close .wordmark { font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--ivory); }
+.close .close-nav { margin: 2.4rem auto 0; }
+.close .close-nav a {
+        color: var(--ivory); font-weight: 600; font-size: 1.15rem;
+        text-decoration: underline; text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px; text-underline-offset: 4px;
+      }
+.close .close-nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 56rem) {
+section.work { padding: 3.6rem 0; }
+      }
+@media (max-width: 34rem) {
+.lead { padding-top: 2.4rem; }
+      }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+      }
+    </style>
+  <meta property="og:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gate Zero mark: a golden gate on a sky blue field, with a single point of white light at its center, on a black background.">
+<meta name="twitter:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
+<meta name="twitter:image:alt" content="The Gate Zero mark: a golden gate on a sky blue field, with a single point of white light at its center, on a black background.">
+<meta property="og:description" content="The Gate Zero program roster: the divisions, the desks under each division, and the role at each desk.">
+<meta property="og:title" content="Gate Zero: Program Roster">
+<meta name="twitter:title" content="Gate Zero: Program Roster">
+<meta name="twitter:description" content="The Gate Zero program roster: the divisions, the desks under each division, and the role at each desk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://followyourwill.com/gate-zero/roster/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://followyourwill.com/gate-zero/roster/">
+</head>
+<body>
+    <header class="masthead">
+      <a class="brand" href="/">
+        <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
+        <span class="brand-name">Gate Zero</span>
+      </a>
+    </header>
+
+  <main>
+    <section class="lead" aria-labelledby="lead-h">
+      <div class="wrap">
+        <h1 id="lead-h">The program roster</h1>
+        <img class="hero-mark" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
+        <p class="intro">Gate Zero's programs, sorted into divisions. Each division holds its desks, and each desk carries one role.</p>
+      </div>
+    </section>
+    <section class="work" aria-labelledby="div-1-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-1-h">Core and Planning</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Plans the work, builds the systems, and keeps the shared library and records.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Coder desk</h3>
+            <p class="desk-label">Runs the build queue and builds the programs.</p>
+            <p class="role">Role at the desk: <span class="role-name">Coder</span></p>
+          </div>
+          <div class="desk">
+            <h3>Gate Zero Library desk</h3>
+            <p class="desk-label">Keeps the library, the archive, and the records of record.</p>
+            <p class="role">Role at the desk: <span class="role-name">Gate Zero Library</span></p>
+          </div>
+          <div class="desk">
+            <h3>Automation desk</h3>
+            <p class="desk-label">Builds the systems that run the business routines.</p>
+            <p class="role">Role at the desk: <span class="role-name">Automation</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work band" aria-labelledby="div-2-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-2-h">Research</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Finds facts, reads meaning, and measures what the work earns.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Research desk</h3>
+            <p class="desk-label">Sets the research agenda and the truth standard.</p>
+            <p class="role">Role at the desk: <span class="role-name">Research</span></p>
+          </div>
+          <div class="desk">
+            <h3>Doctrine desk</h3>
+            <p class="desk-label">Reads meaning and doctrine.</p>
+            <p class="role">Role at the desk: <span class="role-name">Doctrine</span></p>
+          </div>
+          <div class="desk">
+            <h3>Analytics desk</h3>
+            <p class="desk-label">Listens to customers and turns findings into measures.</p>
+            <p class="role">Role at the desk: <span class="role-name">Analytics</span></p>
+          </div>
+          <div class="desk">
+            <h3>SEO desk</h3>
+            <p class="desk-label">Runs search and SEO content.</p>
+            <p class="role">Role at the desk: <span class="role-name">SEO</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work" aria-labelledby="div-3-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-3-h">Creative and Media</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Makes the words, images, video, and art, and guards the brand.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Writing desk</h3>
+            <p class="desk-label">Writes and polishes the words.</p>
+            <p class="role">Role at the desk: <span class="role-name">Writing</span></p>
+          </div>
+          <div class="desk">
+            <h3>Brand desk</h3>
+            <p class="desk-label">Guards the brand and directs the art.</p>
+            <p class="role">Role at the desk: <span class="role-name">Brand</span></p>
+          </div>
+          <div class="desk">
+            <h3>Design desk</h3>
+            <p class="desk-label">Designs images and layouts.</p>
+            <p class="role">Role at the desk: <span class="role-name">Design</span></p>
+          </div>
+          <div class="desk">
+            <h3>Creative Art desk</h3>
+            <p class="desk-label">Makes the art.</p>
+            <p class="role">Role at the desk: <span class="role-name">Creative Art</span></p>
+          </div>
+          <div class="desk">
+            <h3>Video desk</h3>
+            <p class="desk-label">Produces video and media.</p>
+            <p class="role">Role at the desk: <span class="role-name">Video</span></p>
+          </div>
+          <div class="desk">
+            <h3>Carousels desk</h3>
+            <p class="desk-label">Builds carousels and visual social posts.</p>
+            <p class="role">Role at the desk: <span class="role-name">Carousels</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work band" aria-labelledby="div-4-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-4-h">Audience and Social</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Publishes the work, grows the audience, and runs the community.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Publishing desk</h3>
+            <p class="desk-label">Publishes and repurposes across platforms.</p>
+            <p class="role">Role at the desk: <span class="role-name">Publishing</span></p>
+          </div>
+          <div class="desk">
+            <h3>Audience desk</h3>
+            <p class="desk-label">Grows the audience and reads engagement.</p>
+            <p class="role">Role at the desk: <span class="role-name">Audience</span></p>
+          </div>
+          <div class="desk">
+            <h3>Community desk</h3>
+            <p class="desk-label">Runs the community.</p>
+            <p class="role">Role at the desk: <span class="role-name">Community</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work" aria-labelledby="div-5-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-5-h">Sales and Marketing</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Builds the pages, runs the ads and email, and turns interest into sales.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Front-End desk</h3>
+            <p class="desk-label">Builds the pages and the finished surfaces.</p>
+            <p class="role">Role at the desk: <span class="role-name">Front-End</span></p>
+          </div>
+          <div class="desk">
+            <h3>Ads desk</h3>
+            <p class="desk-label">Runs ads and paid creative.</p>
+            <p class="role">Role at the desk: <span class="role-name">Ads</span></p>
+          </div>
+          <div class="desk">
+            <h3>Email desk</h3>
+            <p class="desk-label">Runs email and the customer lifecycle.</p>
+            <p class="role">Role at the desk: <span class="role-name">Email</span></p>
+          </div>
+          <div class="desk">
+            <h3>Outreach desk</h3>
+            <p class="desk-label">Finds leads and runs outreach.</p>
+            <p class="role">Role at the desk: <span class="role-name">Outreach</span></p>
+          </div>
+          <div class="desk">
+            <h3>Sales desk</h3>
+            <p class="desk-label">Builds offers and closes sales.</p>
+            <p class="role">Role at the desk: <span class="role-name">Sales</span></p>
+          </div>
+          <div class="desk">
+            <h3>Proof desk</h3>
+            <p class="desk-label">Collects and places proof and social proof.</p>
+            <p class="role">Role at the desk: <span class="role-name">Proof</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work band" aria-labelledby="div-6-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-6-h">News</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Runs the news desk and the hourly story feed.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>News desk</h3>
+            <p class="desk-label">Runs the news operation and the hourly story feed.</p>
+            <p class="role">Role at the desk: <span class="role-name">News</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work" aria-labelledby="div-7-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-7-h">Business and Client Services</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Handles money, legal, people, support, and client products such as courses, books, and events.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Finance desk</h3>
+            <p class="desk-label">Runs the money and the business admin.</p>
+            <p class="role">Role at the desk: <span class="role-name">Finance</span></p>
+          </div>
+          <div class="desk">
+            <h3>Legal desk</h3>
+            <p class="desk-label">Handles legal, policy, and contracts.</p>
+            <p class="role">Role at the desk: <span class="role-name">Legal</span></p>
+          </div>
+          <div class="desk">
+            <h3>People desk</h3>
+            <p class="desk-label">Handles hiring, coaching, and people records.</p>
+            <p class="role">Role at the desk: <span class="role-name">People</span></p>
+          </div>
+          <div class="desk">
+            <h3>Support desk</h3>
+            <p class="desk-label">Runs customer support and success.</p>
+            <p class="role">Role at the desk: <span class="role-name">Support</span></p>
+          </div>
+          <div class="desk">
+            <h3>Courses desk</h3>
+            <p class="desk-label">Builds courses and digital products.</p>
+            <p class="role">Role at the desk: <span class="role-name">Courses</span></p>
+          </div>
+          <div class="desk">
+            <h3>Books desk</h3>
+            <p class="desk-label">Builds books and author products.</p>
+            <p class="role">Role at the desk: <span class="role-name">Books</span></p>
+          </div>
+          <div class="desk">
+            <h3>Events desk</h3>
+            <p class="desk-label">Runs webinars and events.</p>
+            <p class="role">Role at the desk: <span class="role-name">Events</span></p>
+          </div>
+          <div class="desk">
+            <h3>Local Business desk</h3>
+            <p class="desk-label">Serves local and vertical businesses.</p>
+            <p class="role">Role at the desk: <span class="role-name">Local Business</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work band" aria-labelledby="div-8-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="div-8-h">Checks and Verification</h2>
+          <div class="rule"></div>
+        </div>
+        <p class="div-label">Checks finished work against the record before the work counts as done.</p>
+        <div class="desks">
+          <div class="desk">
+            <h3>Verification desk</h3>
+            <p class="desk-label">Checks finished work at the destination.</p>
+            <p class="role">Role at the desk: <span class="role-name">Verification</span></p>
+          </div>
+          <div class="desk">
+            <h3>Auditor desk</h3>
+            <p class="desk-label">Audits the units and issues the stamps.</p>
+            <p class="role">Role at the desk: <span class="role-name">Auditor</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="close">
+      <img class="mark-close" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" style="object-fit: contain" />
+      <div class="lockup">
+          <div class="wordmark">Gate Zero</div>
+          <div class="rule"></div>
+        </div>
+      <p class="close-nav"><a href="/gate-zero/">Back to the Gate Zero page</a></p>
+    </footer>
+</body>
+</html>
