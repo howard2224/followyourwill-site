@@ -53,15 +53,26 @@
    tabs); the seven house tabs wrap at full loud size inside the tab
    row, nothing hidden, no hamburger, no sideways scroll. Every tab
    stands identical in form; the only distinction any tab carries is
-   .is-current, the marking for the page a reader stands on. */
+   .is-current, the marking for the page a reader stands on.
+   Wrap cure, 2026-12-03 (the relay's cure order ~14:36 CT, point 3;
+   Front-End's call: the seven tabs fit one row at desktop width at
+   the loud size): spacing only, the type untouched. Measured on the
+   standing bar, the wordmark and tabs together ran 1,193px against
+   the bar's 1,152px content width, an overflow of about 41px, so the
+   last tab dropped to a second line. The cure tightens three spacings:
+   the tabs' side padding 16px to 8px, the bar's side padding 24px to
+   20px, and the wordmark's mark-to-text gap 12px to 8px. The cured
+   bar measures about 1,077px inside a 1,160px content width, about
+   83px of slack at the 1200px container, one row at 1440 and 1280.
+   The phone form below stands untouched. */
 .fyw-tabs,.fyw-tabs *{box-sizing:border-box}
 .fyw-tabs{position:sticky;top:0;z-index:60;margin:0;padding:0;background:#6EC1E8;border-bottom:3px solid #C6A15B}
-.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 24px}
-.fyw-brand{display:flex;align-items:center;gap:12px;margin:0;padding:0;text-decoration:none}
+.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 20px}
+.fyw-brand{display:flex;align-items:center;gap:8px;margin:0;padding:0;text-decoration:none}
 .fyw-brand-mark{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
 .fyw-brand-text{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:#173F5F;white-space:nowrap}
 .fyw-tab-row{display:flex;align-items:stretch;margin-left:auto}
-.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 16px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
+.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 8px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
 .fyw-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C6A15B;opacity:0}
 .fyw-tab:hover::after{opacity:1}
 .fyw-tab.is-current::after{opacity:1}
