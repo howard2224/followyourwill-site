@@ -186,7 +186,41 @@ p { margin-bottom: 1.35em; }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
       }
-    </style>
+    /* HERO:STYLE:BEGIN (Gate Zero hero, Vulcan spec 2026-12-03 and Will's order 2026-12-03; applied by apply_hero.py, do not edit by hand) */
+.hero { background: var(--sky, #6EC1E8); }
+.hero-plate { position: relative; background: var(--ink, #173F5F); height: max(560px, 80vh); overflow: hidden; }
+.hero-plate picture { display: block; width: 100%; height: 100%; }
+.hero-plate img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.hero-glow {
+        position: absolute; left: 50%; top: 44%; width: 300px; height: 300px;
+        transform: translate(-50%, -50%); pointer-events: none;
+        background: radial-gradient(circle, rgba(205, 237, 248, 0.5) 0%, rgba(205, 237, 248, 0) 62%);
+        animation: hero-breathe 5s ease-in-out infinite;
+      }
+@keyframes hero-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+.hero-text { text-align: center; padding: 2.5rem 1.5rem 3.5rem; }
+.hero-headline {
+        font-family: "Playfair Display", serif; font-weight: 600;
+        font-size: 64px; line-height: 1.1; letter-spacing: 0.02em;
+        color: var(--ink, #173F5F); max-width: 800px; margin: 0 auto;
+      }
+.hero-lead {
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 20px; line-height: 1.5;
+        color: var(--ink, #173F5F); max-width: 640px; margin: 20px auto 0;
+      }
+@media (max-width: 640px) {
+.hero-plate { height: max(480px, 72vh); }
+.hero-glow { top: 50%; width: 200px; height: 200px; }
+.hero-headline { font-size: 40px; line-height: 1.15; }
+.hero-lead { font-size: 18px; margin-top: 16px; }
+.hero-text { padding: 2rem 1rem 2.5rem; }
+      }
+@media (prefers-reduced-motion: reduce) {
+.hero-glow { animation: none; }
+      }
+/* HERO:STYLE:END */
+</style>
   <meta property="og:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -201,8 +235,84 @@ html { scroll-behavior: auto; }
 <meta property="og:url" content="https://followyourwill.com/gate-zero/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://followyourwill.com/gate-zero/">
+<!-- fyw-tabs-style:start -->
+<style>
+/* Follow Your Will tab bar. One component, identical on every page.
+   Reconciled 2026-12-03 to the design desk's Tab Bar and Hero Spec
+   (Vulcan, 2026-12-03), whose one-system rule governs the bar's styling
+   and structure: Gate Sky ground edge to edge, a 3px Gate Gold rule
+   along the bottom edge, the wordmark at the left (the mark placed
+   from the file of record, clipped to a circle, still), tabs in Inter
+   and Gate Ink, the active tab marked by a 3px gold underline only
+   (no fill, no gold text), the bar pinned at the top at full size on
+   scroll. Will's loud correction (2026-12-03 ~13:44 CT) governs the
+   tabs' size where the spec's quieter numbers and loud conflict:
+   20px Inter at weight 700 on desktop, targets the full height of the
+   bar, so the bar reads unmistakably as the page's main navigation.
+   On phone the bar takes its two rows (the wordmark row, then the
+   tabs); the seven house tabs wrap at full loud size inside the tab
+   row, nothing hidden, no hamburger, no sideways scroll. Every tab
+   stands identical in form; the only distinction any tab carries is
+   .is-current, the marking for the page a reader stands on. */
+.fyw-tabs,.fyw-tabs *{box-sizing:border-box}
+.fyw-tabs{position:sticky;top:0;z-index:60;margin:0;padding:0;background:#6EC1E8;border-bottom:3px solid #C6A15B}
+.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 24px}
+.fyw-brand{display:flex;align-items:center;gap:12px;margin:0;padding:0;text-decoration:none}
+.fyw-brand-mark{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
+.fyw-brand-text{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:#173F5F;white-space:nowrap}
+.fyw-tab-row{display:flex;align-items:stretch;margin-left:auto}
+.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 16px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
+.fyw-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C6A15B;opacity:0}
+.fyw-tab:hover::after{opacity:1}
+.fyw-tab.is-current::after{opacity:1}
+.fyw-tab:focus-visible{outline:2px solid #173F5F;outline-offset:-2px}
+.fyw-brand:focus-visible{outline:2px solid #173F5F;outline-offset:2px}
+@media (max-width:760px){
+  .fyw-tabs-in{flex-wrap:wrap;padding:0 16px;min-height:0}
+  .fyw-brand{height:52px}
+  .fyw-brand-mark{width:28px;height:28px}
+  .fyw-brand-text{font-size:24px}
+  .fyw-tab-row{flex-wrap:wrap;width:100%;margin-left:0}
+  .fyw-tab{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
+}
+</style>
+<!-- fyw-tabs-style:end -->
 </head>
 <body>
+<!-- fyw-tabs:start -->
+<nav class="fyw-tabs" aria-label="Follow Your Will sites">
+  <div class="fyw-tabs-in">
+    <a class="fyw-brand" href="/">
+      <img class="fyw-brand-mark" src="/gate-zero/mark.webp" alt="">
+      <span class="fyw-brand-text">Follow Your Will</span>
+    </a>
+    <div class="fyw-tab-row">
+      <a class="fyw-tab" href="/">Home</a>
+      <a class="fyw-tab is-current" href="/gate-zero/" aria-current="page">Gate Zero</a>
+      <a class="fyw-tab" href="/gate-zero/roster/">Program Roster</a>
+      <a class="fyw-tab" href="https://news.followyourwill.com">Unhidden News</a>
+      <a class="fyw-tab" href="https://shop.followyourwill.com">Store</a>
+      <a class="fyw-tab" href="/clips/">Clips</a>
+      <a class="fyw-tab" href="https://wingsofgnosis.com">Wings of Gnosis</a>
+    </div>
+  </div>
+</nav>
+<!-- fyw-tabs:end -->
+    <!-- HERO:BEGIN (Gate Zero hero, Vulcan spec 2026-12-03 and Will's order 2026-12-03; applied by apply_hero.py, do not edit by hand) -->
+    <div class="hero">
+      <div class="hero-plate">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/gate-zero/gate-zero-hero-plate-phone-v1.png" width="1080" height="1350" />
+          <img src="/gate-zero/gate-zero-hero-plate-v1.png" alt="The Gate Zero mark, a golden gate of light on a deep blue field, with a Gate Sky glow behind it" width="2048" height="1152" />
+        </picture>
+        <span class="hero-glow" aria-hidden="true"></span>
+      </div>
+      <div class="hero-text">
+        <p class="hero-headline">One Super Agent that carries the work of a whole business.</p>
+        <p class="hero-lead">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
+      </div>
+    </div>
+    <!-- HERO:END -->
     <header class="masthead">
       <a class="brand" href="/gate-zero/">
         <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
