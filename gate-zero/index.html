@@ -71,11 +71,15 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
         background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 60%, var(--sky-deep) 100%);
         border-bottom: 3px solid var(--gold);
         text-align: center;
-        padding: 1.1rem 1.5rem 1.3rem;
+        padding: 2.4rem 1.5rem 2.6rem;
       }
-.masthead .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--ink); }
-.masthead .brand img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.06em; line-height: 1.2; }
+.masthead .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 1.1rem; text-decoration: none; color: var(--ink); }
+.masthead .brand img { width: 10rem; height: 10rem; object-fit: contain; }
+.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 0.06em; line-height: 1.2; }
+@media (max-width: 640px) {
+.masthead { padding: 1.8rem 1rem 2rem; }
+.masthead .brand img { width: 7.5rem; height: 7.5rem; }
+      }
 /* ---------- Hero ---------- */
 .lead { padding: 3.2rem 0 4.5rem; text-align: center; }
 .lead .lead-headline { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
@@ -318,6 +322,12 @@ html { scroll-behavior: auto; }
   </div>
 </nav>
 <!-- fyw-tabs:end -->
+    <header class="masthead">
+      <a class="brand" href="/gate-zero/">
+        <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
+        <span class="brand-name">Gate Zero</span>
+      </a>
+    </header>
     <!-- HERO:BEGIN (Gate Zero hero, Vulcan spec 2026-12-03 and Will's order 2026-12-03; applied by apply_hero.py, do not edit by hand) -->
     <div class="hero">
       <div class="hero-plate">
@@ -333,17 +343,10 @@ html { scroll-behavior: auto; }
       </div>
     </div>
     <!-- HERO:END -->
-    <header class="masthead">
-      <a class="brand" href="/gate-zero/">
-        <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
-        <span class="brand-name">Gate Zero</span>
-      </a>
-    </header>
 
   <main>
     <section class="lead">
       <div class="wrap">
-        <img class="hero-mark" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
         <div class="hero-get">
           <p class="get-lead">What you get:</p>
           <ul class="ticks">
