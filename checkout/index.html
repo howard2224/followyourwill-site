@@ -25,6 +25,14 @@
    row, nothing hidden, no hamburger, no sideways scroll. Every tab
    stands identical in form; the only distinction any tab carries is
    .is-current, the marking for the page a reader stands on.
+   Phone scroll cure, 2026-12-03 (Kali's website audit, second wave
+   item 4): on phone the seven tabs no longer wrap (they stood in
+   three rows at 390px). The tab row is one non-wrapping row under
+   the wordmark row, scrollable sideways, its right edge fading as
+   the cue that more tabs stand off-screen; the scrollbar is hidden.
+   The tabs' phone type (17px) and target height (48px) stand as
+   they stood. The same pass gives the brand mark a real alt text
+   (it stood empty), in apply_tab_bar.py's generator.
    Wrap cure, 2026-12-03 (the relay's cure order ~14:36 CT, point 3;
    Front-End's call: the seven tabs fit one row at desktop width at
    the loud size): spacing only, the type untouched. Measured on the
@@ -54,8 +62,9 @@
   .fyw-brand{height:52px}
   .fyw-brand-mark{width:28px;height:28px}
   .fyw-brand-text{font-size:24px}
-  .fyw-tab-row{flex-wrap:wrap;width:100%;margin-left:0}
-  .fyw-tab{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
+  .fyw-tab-row{flex-wrap:nowrap;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+  .fyw-tab-row::-webkit-scrollbar{display:none}
+  .fyw-tab{flex:0 0 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
 }
 </style>
 <!-- fyw-tabs-style:end -->
@@ -65,7 +74,7 @@
 <nav class="fyw-tabs" aria-label="Follow Your Will sites">
   <div class="fyw-tabs-in">
     <a class="fyw-brand" href="/">
-      <img class="fyw-brand-mark" src="/gate-zero/mark.webp" alt="">
+      <img class="fyw-brand-mark" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre">
       <span class="fyw-brand-text">Follow Your Will</span>
     </a>
     <div class="fyw-tab-row">
