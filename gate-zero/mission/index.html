@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/webp" href="/gate-zero/mark.webp">
+    <title>Gate Zero: Mission</title>
+    <meta name="description" content="Gate Zero exists to give the owner of an owner-operated business the reach of a whole business in one agent, so the work the owner carries alone at night gets carried, with proof, and the owner approves anything that cannot be taken back." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+:root {
+        --sky: #6EC1E8;
+        --sky-highlight: #CDEDF8;
+        --sky-deep: #2E7CB0;
+        --sky-tint: #E4F3FA;
+        --gold: #C6A15B;
+        --gold-soft: #D9BE82;
+        --ink: #173F5F;
+        --ink-deep: #12314B;
+        --ivory: #F7F9FA;
+        --card: #FFFFFF;
+        --line: #D7E5ED;
+        --text-soft: #33566E;
+      }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; margin: 0; }
+p { margin: 0 0 1.15em; }
+p:last-child { margin-bottom: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+.narrow { max-width: 46rem; margin: 0 auto; }
+.measure { max-width: 52rem; margin: 0 auto; }
+/* ---------- Wordmark lockup ---------- */
+.lockup { display: inline-block; text-align: center; }
+.wordmark {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-indent: 0.1em; /* optically re-centres the tracked wordmark */
+        line-height: 1.2;
+      }
+.lockup .rule { height: 2px; background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft)); margin-top: 0.55rem; }
+/* ---------- Sections ---------- */
+section.work { padding: 5rem 0; }
+section.band { background: var(--sky-tint); }
+.sec-head { text-align: center; margin-bottom: 2.8rem; }
+.sec-head h2 { font-size: clamp(1.85rem, 4.6vw, 2.9rem); letter-spacing: 0.02em; }
+.sec-head .rule { width: 5.5rem; height: 2px; background: var(--gold); margin: 1.1rem auto 0; }
+/* ---------- Masthead ---------- */
+body::before, body::after {
+        content: ""; position: fixed; top: 0; bottom: 0; width: 8px; z-index: 60; pointer-events: none;
+        background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 55%, var(--sky-deep) 100%);
+      }
+body::before { left: 0; border-right: 2px solid var(--gold); }
+body::after { right: 0; border-left: 2px solid var(--gold); }
+.masthead {
+        background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 60%, var(--sky-deep) 100%);
+        border-bottom: 3px solid var(--gold);
+        text-align: center;
+        padding: 2.4rem 1.5rem 2.6rem;
+      }
+.masthead .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 1.1rem; text-decoration: none; color: var(--ink); }
+.masthead .brand img { width: 10rem; height: 10rem; object-fit: contain; }
+.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 0.06em; line-height: 1.2; }
+/* ---------- Gate Zero tab bar, loud rebuild (Will's order, 2026-12-03 ~13:44 CT) ----------
+   Structure from the tab bar and hero spec (Vulcan, 2026-12-03): the tabs
+   stand on the masthead's Gate Sky field, the current tab is marked by a
+   Gate Gold underline only, no hamburger, nothing hidden. Size and
+   presence follow Will's loud word where the two conflict: Inter 700 at
+   22px on desktop and 18px on phone, tall targets, a 5px gold underline.
+   The masthead's own 3px gold bottom border is the bar's bottom rule, and
+   the active underline sits directly on it. */
+.gz-tabs { margin-top: 1.3rem; }
+.gz-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0.25rem 0.5rem; }
+.gz-tabs a {
+        display: inline-block;
+        font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: 0.01em;
+        color: var(--ink-deep); text-decoration: none;
+        padding: 0.95rem 1.7rem 1.05rem;
+        border-bottom: 5px solid transparent;
+      }
+.gz-tabs a:hover { border-bottom-color: var(--gold); background: rgba(255, 255, 255, 0.18); }
+.gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-tabs a[aria-current="page"] {
+        border-bottom-color: var(--gold);
+        background: rgba(255, 255, 255, 0.28);
+        color: var(--ink-deep);
+      }
+@media (max-width: 34rem) {
+.gz-tabs { margin-top: 1rem; }
+.gz-tabs ul { gap: 0.2rem 0.3rem; }
+.gz-tabs a { font-size: 1.15rem; padding: 0.8rem 1rem 0.9rem; border-bottom-width: 4px; }
+      }
+@media (max-width: 640px) {
+.masthead { padding: 1.8rem 1rem 2rem; }
+.masthead .brand img { width: 7.5rem; height: 7.5rem; }
+      }
+/* ---------- Hero ---------- */
+.lead { padding: 3.2rem 0 4.5rem; text-align: center; }
+.lead .lead-headline { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
+.lead .hero-mark { width: min(11rem, 44vw); height: auto; margin: 2.4rem auto 0; }
+.hero-get { max-width: 40rem; margin: 2.8rem auto 0; text-align: left; }
+.hero-get .get-lead { font-family: "Playfair Display", serif; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.02em; margin-bottom: 1.1rem; }
+/* Gold-marked lists */
+.ticks li { position: relative; padding-left: 1.7rem; margin-bottom: 0.75rem; }
+.ticks li:last-child { margin-bottom: 0; }
+.ticks li::before {
+        content: ""; position: absolute; left: 0; top: 0.55em;
+        width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--gold);
+      }
+/* How it works */
+.steps { counter-reset: step; }
+.step { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.6rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+.step:last-child { border-bottom: none; }
+.step .disc {
+        width: 4.2rem; height: 4.2rem; border-radius: 50%;
+        background: var(--ink);
+        border: 2px solid var(--gold);
+        color: var(--ivory);
+        font-family: "Playfair Display", serif;
+        font-size: 1.55rem; font-weight: 600;
+        display: flex; align-items: center; justify-content: center;
+      }
+.step .step-text { font-size: 1.1rem; color: var(--ink); margin: 0; padding-top: 1.05rem; }
+/* The deal in one line */
+.deal-line {
+        font-family: "Playfair Display", serif; font-weight: 600;
+        font-size: clamp(1.5rem, 3.6vw, 2.15rem); line-height: 1.4; letter-spacing: 0.02em;
+        text-align: center; max-width: 48rem; margin: 0 auto;
+      }
+.deal-promise { text-align: center; font-size: 1.125rem; max-width: 44rem; margin: 1.8rem auto 0; }
+/* What's the catch */
+.catch-intro { text-align: center; font-size: 1.2rem; margin-bottom: 2.6rem; }
+.point { margin-bottom: 1.9rem; }
+.point:last-child { margin-bottom: 0; }
+.point strong { color: var(--ink); }
+/* Capability lines */
+.capability { padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+.capability:first-child { padding-top: 0; }
+.capability:last-child { border-bottom: none; padding-bottom: 0; }
+.capability p { font-size: 1.15rem; margin: 0; }
+.capability .gold-rule { width: 3.5rem; height: 2px; background: var(--gold); margin-bottom: 1rem; }
+/* Comparison */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+.compare-card { background: var(--card); border: 1px solid var(--line); padding: 2.2rem 2.4rem; }
+.compare-card p { margin: 0; }
+.compare-card.ink { background: var(--ink); color: var(--ivory); border: 2px solid var(--gold); }
+/* FAQ */
+.faq { max-width: 46rem; margin: 0 auto; }
+.faq .qa { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.faq .qa:first-child { padding-top: 0; }
+.faq h3 { font-size: 1.08rem; letter-spacing: 0.02em; margin-bottom: 0.5rem; }
+.faq p { color: var(--text-soft); margin: 0; }
+/* Final close */
+.close {
+        background: var(--ink-deep);
+        color: var(--ivory);
+        text-align: center;
+        padding: 5.5rem 1.5rem 6rem;
+      }
+.close .mark-close { width: 11rem; height: 11rem; margin: 0 auto 2rem; }
+.close .wordmark { font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--ivory); }
+.close h2 { font-size: clamp(1.85rem, 4.6vw, 2.9rem); letter-spacing: 0.02em; color: var(--ivory); margin-top: 2.8rem; }
+.close .rule-gold { width: 5.5rem; height: 2px; background: var(--gold); margin: 1.1rem auto 0; }
+.close .close-line {
+        font-family: "Playfair Display", serif;
+        font-weight: 500;
+        font-size: clamp(1.35rem, 3.6vw, 2rem);
+        letter-spacing: 0.05em;
+        line-height: 1.5;
+        max-width: 46rem;
+        margin: 2.6rem auto 0;
+      }
+.close .close-mail { margin: 2.4rem auto 0; }
+.close .close-mail a {
+        color: var(--ivory); font-weight: 600; font-size: 1.15rem;
+        text-decoration: underline; text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px; text-underline-offset: 4px;
+      }
+.close .close-mail a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.close .close-nav { margin: 1.6rem auto 0; }
+.close .close-nav a {
+        color: var(--ivory); font-weight: 600; font-size: 1.15rem;
+        text-decoration: underline; text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px; text-underline-offset: 4px;
+      }
+.close .close-nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 56rem) {
+section.work { padding: 3.6rem 0; }
+.compare-grid { grid-template-columns: 1fr; }
+      }
+@media (max-width: 34rem) {
+.step { grid-template-columns: 3.6rem 1fr; gap: 1.1rem; }
+.step .disc { width: 3.4rem; height: 3.4rem; font-size: 1.25rem; }
+.step .step-text { padding-top: 0.6rem; }
+.lead { padding-top: 2.4rem; }
+      }
+@media (max-width: 640px) {
+section.work { padding: 5rem 0; }
+.sec-head { margin-bottom: 3.2rem; }
+p { margin-bottom: 1.35em; }
+.step { padding: 2.2rem 0; }
+.faq .qa { padding: 1.9rem 0; }
+      }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+      }
+    /* HERO:STYLE:BEGIN (Gate Zero hero, Vulcan spec 2026-12-03 and Will's order 2026-12-03; applied by apply_hero.py, do not edit by hand) */
+.hero { background: var(--sky, #6EC1E8); }
+.hero-plate { position: relative; background: var(--ink, #173F5F); height: max(560px, 80vh); overflow: hidden; }
+.hero-plate picture { display: block; width: 100%; height: 100%; }
+.hero-plate img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.hero-glow {
+        position: absolute; left: 50%; top: 44%; width: 300px; height: 300px;
+        transform: translate(-50%, -50%); pointer-events: none;
+        background: radial-gradient(circle, rgba(205, 237, 248, 0.5) 0%, rgba(205, 237, 248, 0) 62%);
+        animation: hero-breathe 5s ease-in-out infinite;
+      }
+@keyframes hero-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+.hero-text { text-align: center; padding: 2.5rem 1.5rem 3.5rem; }
+.hero-headline {
+        font-family: "Playfair Display", serif; font-weight: 600;
+        font-size: 64px; line-height: 1.1; letter-spacing: 0.02em;
+        color: var(--ink, #173F5F); max-width: 800px; margin: 0 auto;
+      }
+.hero-lead {
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 20px; line-height: 1.5;
+        color: var(--ink, #173F5F); max-width: 640px; margin: 20px auto 0;
+      }
+@media (max-width: 640px) {
+.hero-plate { height: max(480px, 72vh); background: #1D4869; }
+.hero-glow { top: 50%; width: 200px; height: 200px; }
+.hero-headline { font-size: 40px; line-height: 1.15; }
+.hero-lead { font-size: 18px; margin-top: 16px; }
+.hero-text { padding: 2rem 1rem 2.5rem; }
+      }
+@media (prefers-reduced-motion: reduce) {
+.hero-glow { animation: none; }
+      }
+/* HERO:STYLE:END */
+</style>
+  <meta property="og:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gate Zero mark: a golden gate on a sky blue field, with a single point of white light at its center, on a black background.">
+<meta name="twitter:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
+<meta name="twitter:image:alt" content="The Gate Zero mark: a golden gate on a sky blue field, with a single point of white light at its center, on a black background.">
+<meta property="og:description" content="One Super Agent that carries the work of a whole business.">
+<meta property="og:title" content="Gate Zero: Product Page">
+<meta name="twitter:title" content="Gate Zero: Product Page">
+<meta name="twitter:description" content="One Super Agent that carries the work of a whole business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://followyourwill.com/gate-zero/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://followyourwill.com/gate-zero/">
+<!-- fyw-tabs-style:start -->
+<style>
+/* Follow Your Will tab bar. One component, identical on every page.
+   Reconciled 2026-12-03 to the design desk's Tab Bar and Hero Spec
+   (Vulcan, 2026-12-03), whose one-system rule governs the bar's styling
+   and structure: Gate Sky ground edge to edge, a 3px Gate Gold rule
+   along the bottom edge, the wordmark at the left (the mark placed
+   from the file of record, clipped to a circle, still), tabs in Inter
+   and Gate Ink, the active tab marked by a 3px gold underline only
+   (no fill, no gold text), the bar pinned at the top at full size on
+   scroll. Will's loud correction (2026-12-03 ~13:44 CT) governs the
+   tabs' size where the spec's quieter numbers and loud conflict:
+   20px Inter at weight 700 on desktop, targets the full height of the
+   bar, so the bar reads unmistakably as the page's main navigation.
+   On phone the bar takes its two rows (the wordmark row, then the
+   tabs); the seven house tabs wrap at full loud size inside the tab
+   row, nothing hidden, no hamburger, no sideways scroll. Every tab
+   stands identical in form; the only distinction any tab carries is
+   .is-current, the marking for the page a reader stands on.
+   Phone scroll cure, 2026-12-03 (Kali's website audit, second wave
+   item 4): on phone the seven tabs no longer wrap (they stood in
+   three rows at 390px). The tab row is one non-wrapping row under
+   the wordmark row, scrollable sideways, its right edge fading as
+   the cue that more tabs stand off-screen; the scrollbar is hidden.
+   The tabs' phone type (17px) and target height (48px) stand as
+   they stood. The same pass gives the brand mark a real alt text
+   (it stood empty), in apply_tab_bar.py's generator.
+   Wrap cure, 2026-12-03 (the relay's cure order ~14:36 CT, point 3;
+   Front-End's call: the seven tabs fit one row at desktop width at
+   the loud size): spacing only, the type untouched. Measured on the
+   standing bar, the wordmark and tabs together ran 1,193px against
+   the bar's 1,152px content width, an overflow of about 41px, so the
+   last tab dropped to a second line. The cure tightens three spacings:
+   the tabs' side padding 16px to 8px, the bar's side padding 24px to
+   20px, and the wordmark's mark-to-text gap 12px to 8px. The cured
+   bar measures about 1,077px inside a 1,160px content width, about
+   83px of slack at the 1200px container, one row at 1440 and 1280.
+   The phone form below stands untouched. */
+.fyw-tabs,.fyw-tabs *{box-sizing:border-box}
+.fyw-tabs{position:sticky;top:0;z-index:60;margin:0;padding:0;background:#6EC1E8;border-bottom:3px solid #C6A15B}
+.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 20px}
+.fyw-brand{display:flex;align-items:center;gap:8px;margin:0;padding:0;text-decoration:none}
+.fyw-brand-mark{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
+.fyw-brand-text{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:#173F5F;white-space:nowrap}
+.fyw-tab-row{display:flex;align-items:stretch;margin-left:auto}
+.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 8px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
+.fyw-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C6A15B;opacity:0}
+.fyw-tab:hover::after{opacity:1}
+.fyw-tab.is-current::after{opacity:1}
+.fyw-tab:focus-visible{outline:2px solid #173F5F;outline-offset:-2px}
+.fyw-brand:focus-visible{outline:2px solid #173F5F;outline-offset:2px}
+@media (max-width:760px){
+  .fyw-tabs-in{flex-wrap:wrap;padding:0 16px;min-height:0}
+  .fyw-brand{height:52px}
+  .fyw-brand-mark{width:28px;height:28px}
+  .fyw-brand-text{font-size:24px}
+  .fyw-tab-row{flex-wrap:nowrap;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+  .fyw-tab-row::-webkit-scrollbar{display:none}
+  .fyw-tab{flex:0 0 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
+}
+</style>
+<!-- fyw-tabs-style:end -->
+</head>
+<body>
+    <header class="masthead">
+      <a class="brand" href="/gate-zero/">
+        <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
+        <span class="brand-name">Gate Zero</span>
+      </a>
+      <nav class="gz-tabs" aria-label="Gate Zero">
+        <ul>
+          <li><a href="/gate-zero/">Home</a></li>
+          <li><a href="/gate-zero/mission/" aria-current="page">Mission</a></li>
+          <li><a href="/gate-zero/roster/">Roster</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="hero-text">
+        <h1 class="hero-headline">Mission</h1>
+        <p class="hero-lead">Gate Zero's mission, in one sentence:</p>
+      </div>
+    </header>
+  <main>
+    <section class="lead">
+      <div class="wrap">
+        <p>Gate Zero exists to give the owner of an owner-operated business the reach of a whole business in one agent, so the work the owner carries alone at night gets carried, with proof, and the owner approves anything that cannot be taken back.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="close">
+      <img class="mark-close" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" style="object-fit: contain" />
+      <div class="lockup">
+          <div class="wordmark">Gate Zero</div>
+          <div class="rule"></div>
+        </div>
+      <h2>The close</h2>
+      <div class="rule-gold"></div>
+      <p class="close-line">If your business needs the reach of a whole business in one agent, start with a talk. Write to us, tell us in plain words what the work looks like, and we will answer plainly.</p>
+      <p class="close-mail"><a href="mailto:will@followyourwill.com">will@followyourwill.com</a></p>
+      <p class="close-nav"><a href="/gate-zero/roster/">The program roster</a></p>
+    </footer>
+</body>
+</html>

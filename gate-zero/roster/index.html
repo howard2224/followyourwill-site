@@ -71,6 +71,35 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
 .masthead .brand { display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; color: var(--ink); }
 .masthead .brand img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
 .masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.06em; line-height: 1.2; }
+/* ---------- Gate Zero tab bar, loud rebuild (Will's order, 2026-12-03 ~13:44 CT) ----------
+   Structure from the tab bar and hero spec (Vulcan, 2026-12-03): the tabs
+   stand on the masthead's Gate Sky field, the current tab is marked by a
+   Gate Gold underline only, no hamburger, nothing hidden. Size and
+   presence follow Will's loud word where the two conflict: Inter 700 at
+   22px on desktop and 18px on phone, tall targets, a 5px gold underline.
+   The masthead's own 3px gold bottom border is the bar's bottom rule, and
+   the active underline sits directly on it. */
+.gz-tabs { margin-top: 1.3rem; }
+.gz-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0.25rem 0.5rem; }
+.gz-tabs a {
+        display: inline-block;
+        font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: 0.01em;
+        color: var(--ink-deep); text-decoration: none;
+        padding: 0.95rem 1.7rem 1.05rem;
+        border-bottom: 5px solid transparent;
+      }
+.gz-tabs a:hover { border-bottom-color: var(--gold); background: rgba(255, 255, 255, 0.18); }
+.gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-tabs a[aria-current="page"] {
+        border-bottom-color: var(--gold);
+        background: rgba(255, 255, 255, 0.28);
+        color: var(--ink-deep);
+      }
+@media (max-width: 34rem) {
+.gz-tabs { margin-top: 1rem; }
+.gz-tabs ul { gap: 0.2rem 0.3rem; }
+.gz-tabs a { font-size: 1.15rem; padding: 0.8rem 1rem 0.9rem; border-bottom-width: 4px; }
+      }
 .lead { padding: 3.2rem 0 4.5rem; text-align: center; }
 .lead h1 { font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
 .lead .hero-mark { width: min(11rem, 44vw); height: auto; margin: 2.4rem auto 0; }
@@ -187,30 +216,19 @@ html { scroll-behavior: auto; }
 <!-- fyw-tabs-style:end -->
 </head>
 <body>
-<!-- fyw-tabs:start -->
-<nav class="fyw-tabs" aria-label="Follow Your Will sites">
-  <div class="fyw-tabs-in">
-    <a class="fyw-brand" href="/">
-      <img class="fyw-brand-mark" src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre">
-      <span class="fyw-brand-text">Follow Your Will</span>
-    </a>
-    <div class="fyw-tab-row">
-      <a class="fyw-tab" href="/">Home</a>
-      <a class="fyw-tab is-current" href="/gate-zero/" aria-current="page">Gate Zero</a>
-      <a class="fyw-tab" href="/gate-zero/roster/">Program Roster</a>
-      <a class="fyw-tab" href="https://news.followyourwill.com">Unhidden News</a>
-      <a class="fyw-tab" href="https://shop.followyourwill.com">Store</a>
-      <a class="fyw-tab" href="/clips/">Clips</a>
-      <a class="fyw-tab" href="https://wingsofgnosis.com">Wings of Gnosis</a>
-    </div>
-  </div>
-</nav>
-<!-- fyw-tabs:end -->
     <header class="masthead">
       <a class="brand" href="/gate-zero/">
         <img src="/gate-zero/mark.webp" alt="The Gate Zero mark, a golden ring with a single point of white light at its centre" width="1024" height="1024" />
         <span class="brand-name">Gate Zero</span>
       </a>
+      <nav class="gz-tabs" aria-label="Gate Zero">
+        <ul>
+          <li><a href="/gate-zero/">Home</a></li>
+          <li><a href="/gate-zero/mission/">Mission</a></li>
+          <li><a href="/gate-zero/roster/" aria-current="page">Roster</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+        </ul>
+      </nav>
     </header>
 
   <main>
