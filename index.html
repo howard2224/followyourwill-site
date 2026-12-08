@@ -11,46 +11,61 @@
 <link rel="canonical" href="https://followyourwill.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Follow Your Will home page, overhauled 2026-12-07 (Will's overhaul
-     order, Video and Media room). Built to the Site Design System Spec
-     v2 (Vulcan, 2026-12-03): the Gate Grid at 1200px, the six type
-     steps, the eight-step spacing scale, Gate Sky, Gate Ink and Gate
-     Gold (trim only) as the colour tokens. The house look stands: the
-     sky field header, the gold rule, the cover banner and the profile
-     picture, the six works cards and the footer, every word as it
-     stood. No tab bar stands on the main-site pages, per the standing
-     final state of record. */
+  /* Follow Your Will home page, restyled 2026-12-08 (Will's restyle
+     order, voice call 2026-12-08: the site takes the Dreaming space's
+     look, Gate Zero's colors and every word unchanged). Built to the
+     restyle design spec (Front-End, 2026-12-08) as ruled at the Brand
+     gate: Newsreader headings and Libre Franklin body, the radius
+     ladder (999 pills, 22 windows, 18 cards), the soft shadow, the
+     room form, and the writing presentation with bold lead-ins. The
+     Gate Grid at 1200px; Gate Sky, Gate Ink and Gate Gold (trim only)
+     as the colour tokens. No tab bar stands on the main-site pages,
+     per the standing final state of record. */
   :root{
-    --sky:#6EC1E8; --sky-deep:#2E7CB0; --ink:#173F5F; --ivory:#F7F9FA;
-    --gold:#C6A15B; --card:#FFFFFF; --line:#D7E5ED; --text-soft:#33566E;
+    --sky:#6EC1E8; --sky-highlight:#CDEDF8; --sky-deep:#2E7CB0; --sky-tint:#E4F3FA;
+    --ink:#173F5F; --ink-deep:#12314B; --ivory:#F7F9FA;
+    --gold:#C6A15B; --gold-soft:#D9BE82; --card:#FFFFFF; --line:#D7E5ED; --text-soft:#33566E;
+    --shadow:0 10px 30px rgba(23,63,95,.10);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--ivory);color:var(--ink);font-size:18px;line-height:1.6}
+  body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--ivory);color:var(--ink);font-size:18px;line-height:1.6}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  /* ---------- Hero ---------- */
-  header{background:linear-gradient(160deg,var(--sky) 0%,var(--sky-deep) 100%);text-align:center;padding:96px 0 64px}
-  header h1{font-family:'Playfair Display',serif;font-size:64px;font-weight:600;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
-  header .lead{max-width:680px;margin:24px auto 0;font-size:22px;line-height:1.5;color:var(--ink)}
-  .rule{width:72px;height:3px;background:var(--gold);margin:32px auto 0;border-radius:2px}
-  .cover{display:block;width:100%;max-width:709px;height:auto;margin:48px auto 0}
-  .profile{display:block;width:160px;height:160px;object-fit:cover;border-radius:50%;margin:32px auto 0}
-  /* ---------- Works ---------- */
-  main{padding:96px 0}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:32px;box-shadow:0 2px 10px rgba(23,63,95,.06)}
-  .card .tag{display:inline-block;font-size:14px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--sky-deep);margin-bottom:16px}
-  .card h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;line-height:1.2;margin-bottom:16px}
+  strong{color:var(--ink)}
+  /* ---------- The front room: the header hero ---------- */
+  header{background:linear-gradient(160deg,var(--sky) 0%,var(--sky-deep) 100%);padding:56px 0 64px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+  header h1{font-family:'Newsreader',serif;font-size:64px;font-weight:700;line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+  header .lead{max-width:34em;margin-top:24px;font-size:22px;line-height:1.5;color:var(--ink)}
+  header .lead + .lead{margin-top:16px}
+  .rule{width:72px;height:3px;background:var(--gold);margin-top:32px;border-radius:2px}
+  /* The art window: the generated hero picture (Creative Artist desk,
+     Brand gate PASS, 2026-12-08) stands here, 4:3, filling the frame
+     whole. Painted form per the gate's condition: no words, no drawn
+     mark, gold as light only. */
+  .art-window{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:linear-gradient(160deg,var(--sky-highlight) 0%,var(--sky) 55%,var(--sky-deep) 100%)}
+  .art-window img{display:block;width:100%;height:100%;object-fit:cover}
+  /* ---------- The works room ---------- */
+  main{padding:52px 0 64px}
+  .banner-window{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:52px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .card .tag{display:inline-block;font-size:.75rem;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sky-tint);color:var(--sky-deep);border-radius:999px;padding:5px 9px;margin-bottom:10px}
+  .card h2{font-family:'Newsreader',serif;font-size:1.35rem;font-weight:700;line-height:1.2;margin-bottom:10px}
   .card h2 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
   .card h2 a:hover{color:var(--sky-deep)}
   .card p{color:var(--text-soft);font-size:18px}
   .card p a{color:var(--sky-deep);text-decoration:underline;text-underline-offset:3px}
-  /* ---------- Footer ---------- */
+  .profile{display:block;width:160px;height:160px;object-fit:cover;border-radius:50%;margin-bottom:16px}
+  /* ---------- The foot ---------- */
   footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--text-soft);font-size:14px;line-height:1.5}
   footer a{color:var(--sky-deep);text-decoration:underline;text-underline-offset:3px}
   @media (max-width:900px){
     .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     body{font-size:16px}
@@ -59,12 +74,9 @@
     header h1{font-size:40px;line-height:1.15}
     header .lead{font-size:19px;margin-top:16px}
     .rule{margin-top:24px}
-    .cover{margin-top:32px}
-    .profile{margin-top:24px}
     main{padding:48px 0}
+    .banner-window{margin-bottom:32px}
     .grid{grid-template-columns:1fr;gap:16px}
-    .card{padding:24px}
-    .card h2{font-size:26px}
     .card p{font-size:16px}
   }
 </style>
@@ -72,16 +84,22 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>Follow Your Will</h1>
-    <p class="lead">One house, many works.<br>Everything below belongs to one company, Follow Your Will, and we run all of it ourselves.</p>
-    <p class="lead">Follow Your Will is the house that runs Gate Zero, Unhidden News, the Store, Follow Your Will Clips, and Wings of Gnosis.</p>
-    <div class="rule"></div>
-    <img class="cover" src="/cover-photo.webp" alt="Header banner: a hand holding a glowing white key against a deep blue starry background, beside the words 'I can help you find the door.. but You must turn the key.'">
-    <img class="profile" src="/profile-picture.jpg" alt="Header profile picture: a silhouetted figure sitting cross-legged in meditation, surrounded by swirling blue rings and floating musical notes.">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Follow Your Will</h1>
+        <p class="lead"><strong>One house, many works.</strong><br>Everything below belongs to one company, Follow Your Will, and we run all of it ourselves.</p>
+        <p class="lead">Follow Your Will is the house that runs Gate Zero, Unhidden News, the Store, Follow Your Will Clips, and Wings of Gnosis.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="art-window">
+        <img src="/home-hero-art-v1.png" alt="Painted house front at dusk: a warm, lived-in house in deep ink blue and Gate Sky tones, its windows lit with gold light and its front door open with gold light coming through the doorway, a path leading to the door." width="1600" height="1200">
+      </div>
+    </div>
   </div>
 </header>
 <main>
   <div class="wrap">
+    <img class="banner-window" src="/cover-photo.webp" alt="Header banner: a hand holding a glowing white key against a deep blue starry background, beside the words 'I can help you find the door.. but You must turn the key.'">
     <div class="grid">
       <section class="card">
         <span class="tag">AI Agent</span>
@@ -91,12 +109,12 @@
       <section class="card">
         <span class="tag">News</span>
         <h2><a href="https://news.followyourwill.com">Unhidden News</a></h2>
-        <p>Unhidden News: the stories the big feeds leave behind.</p>
+        <p><strong>Unhidden News:</strong> the stories the big feeds leave behind.</p>
       </section>
       <section class="card">
         <span class="tag">Store</span>
         <h2><a href="https://shop.followyourwill.com">The Store</a></h2>
-        <p>The Store: beauty, home and pet items, sold under the Follow Your Will name.</p>
+        <p><strong>The Store:</strong> beauty, home and pet items, sold under the Follow Your Will name.</p>
       </section>
       <section class="card">
         <span class="tag">Clipping Studio</span>
@@ -109,9 +127,10 @@
         <p>You fall as an Angel, lose your virtues, and earn them back by defeating the demons born from their distortions. In development.</p>
       </section>
       <section class="card">
+        <img class="profile" src="/profile-picture.jpg" alt="Header profile picture: a silhouetted figure sitting cross-legged in meditation, surrounded by swirling blue rings and floating musical notes.">
         <span class="tag">Personal</span>
         <h2>My Socials</h2>
-        <p>Will in person: <a href="https://www.facebook.com/howard2224">Facebook</a> · <a href="https://www.instagram.com/the_will_of_god_/">Instagram</a> · <a href="https://www.threads.com/@the_will_of_god_">Threads</a></p>
+        <p><strong>Will in person:</strong> <a href="https://www.facebook.com/howard2224">Facebook</a> · <a href="https://www.instagram.com/the_will_of_god_/">Instagram</a> · <a href="https://www.threads.com/@the_will_of_god_">Threads</a></p>
       </section>
     </div>
   </div>

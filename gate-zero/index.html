@@ -23,22 +23,24 @@
     <link rel="canonical" href="https://followyourwill.com/gate-zero/">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-/* Gate Zero product page, overhauled 2026-12-07 (Will's overhaul
-   order, Video and Media room). Built whole to the Site Design System
-   Spec v2 (Vulcan, 2026-12-03): the Gate Grid at 1200px, the six type
-   steps at their fixed sizes, the eight-step spacing scale, Gate Sky,
-   Gate Ink and Gate Gold (trim only) as the colour tokens. The page
-   is designed around the hero video (the Video and Media desk's hero
-   piece, 16:9): the hero zone carries the headline and lead on the
-   Gate Sky field, then the video frame at the grid's full width, the
-   hero plate of record standing as the frame's poster and fallback.
-   Every word of the gated copy of record stands as it stood; the
-   layout, hierarchy and finish are what changed. The Gate Zero tab
-   bar stands in its loud form inside the masthead, as Will ordered.
-   No house tab bar stands on this page, per the standing final
-   state of record. */
+/* Gate Zero product page, restyled 2026-12-08 (Will's restyle order,
+   voice call 2026-12-08: the site takes the Dreaming space's look,
+   Gate Zero's colors and every word unchanged). Built to the restyle
+   design spec (Front-End, 2026-12-08) as ruled at the Brand gate:
+   Newsreader headings and Libre Franklin body on both pages, the
+   quiet pill tab row with the gold kept as a 2px underline under the
+   picked pill, the two column hero with the video window at radius
+   22px and its 3px Gate Gold trim, the radius ladder (999 pills, 22
+   windows and panels, 18 cards, 14 layer cards), the soft shadow,
+   the room form (each section a room of cards and panels on the
+   ivory ground, the sky tint bands retired), and the writing
+   presentation with bold lead-ins where the standing words set them
+   off. The Gate Grid at 1200px; Gate Sky, Gate Ink and Gate Gold
+   (trim only) as the colour tokens. The structured data twin stands
+   unchanged. No house tab bar stands on this page, per the standing
+   final state of record. */
 :root {
         --sky: #6EC1E8;
         --sky-highlight: #CDEDF8;
@@ -52,6 +54,7 @@
         --card: #FFFFFF;
         --line: #D7E5ED;
         --text-soft: #33566E;
+        --shadow: 0 10px 30px rgba(23, 63, 95, 0.10);
       }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -59,70 +62,72 @@ body {
         margin: 0;
         background: var(--ivory);
         color: var(--ink);
-        font-family: "Inter", system-ui, sans-serif;
+        font-family: "Libre Franklin", system-ui, sans-serif;
         font-size: 18px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
       }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; margin: 0; }
+h1, h2, h3 { font-family: "Newsreader", serif; font-weight: 700; margin: 0; }
 p { margin: 0 0 24px; }
 p:last-child { margin-bottom: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
+strong { color: var(--ink); }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.narrow { max-width: 736px; margin: 0 auto; }
-.measure { max-width: 832px; margin: 0 auto; }
-/* ---------- Masthead ---------- */
+/* ---------- The entry: the masthead ---------- */
 .masthead {
         background: linear-gradient(180deg, var(--sky-highlight) 0%, var(--sky) 60%, var(--sky-deep) 100%);
         border-bottom: 3px solid var(--gold);
         text-align: center;
-        padding: 48px 24px 0;
+        padding: 48px 24px 28px;
       }
 .masthead .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); }
 .masthead .brand img { width: 160px; height: 160px; object-fit: contain; }
-.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.06em; line-height: 1.2; }
-/* ---------- Gate Zero tab bar, loud form (Will's order, 2026-12-03 ~13:44 CT) ----------
-   The tabs stand on the masthead's Gate Sky field, the current tab
-   marked by a Gate Gold underline only, no hamburger, nothing hidden.
-   Inter 700 at 22px on desktop and 18px on phone, tall targets. The
-   masthead's own 3px gold bottom border is the bar's bottom rule, and
-   the active underline sits directly on it. */
+.masthead .brand-name { font-family: "Newsreader", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.06em; line-height: 1.2; }
+/* ---------- The doors: the pill tab row (Brand gate ruling,
+   2026-12-08) ---------- */
 .gz-tabs { margin-top: 24px; }
-.gz-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 4px 8px; }
+.gz-tabs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .gz-tabs a {
-        display: inline-block;
-        font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: 0.01em;
+        display: inline-flex; align-items: center;
+        min-height: 44px;
+        font-weight: 600; font-size: 20px; line-height: 1.2;
         color: var(--ink-deep); text-decoration: none;
-        padding: 16px 24px;
-        border-bottom: 5px solid transparent;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.28);
+        border: 1px solid var(--line);
+        border-radius: 999px;
       }
-.gz-tabs a:hover { border-bottom-color: var(--gold); background: rgba(255, 255, 255, 0.18); }
+.gz-tabs a:hover { background: rgba(255, 255, 255, 0.45); }
 .gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gz-tabs a[aria-current="page"] {
-        border-bottom-color: var(--gold);
-        background: rgba(255, 255, 255, 0.28);
-        color: var(--ink-deep);
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--ivory);
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
       }
-/* ---------- Hero: the page is designed around the video ---------- */
-.hero { background: var(--sky); padding: 64px 0 96px; }
-.hero-text { text-align: center; }
+/* ---------- The doorway: the hero ---------- */
+.hero { background: var(--sky); padding: 64px 0; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
 .hero-headline {
-        font-family: "Playfair Display", serif; font-weight: 600;
-        font-size: 64px; line-height: 1.1; letter-spacing: 0.02em;
-        color: var(--ink); max-width: 800px; margin: 0 auto;
+        font-family: "Newsreader", serif; font-weight: 700;
+        font-size: 64px; line-height: 1.12; letter-spacing: -0.02em;
+        color: var(--ink);
       }
 .hero-lead {
         font-size: 20px; line-height: 1.5;
-        color: var(--ink); max-width: 640px; margin: 24px auto 0;
+        color: var(--ink); max-width: 34em; margin: 24px 0 0;
       }
 .hero-frame {
         position: relative;
-        margin: 48px auto 0;
-        max-width: 1200px;
         aspect-ratio: 16 / 9;
         background: var(--ink);
         border: 3px solid var(--gold);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
         overflow: hidden;
       }
 .hero-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
@@ -135,100 +140,114 @@ ul { margin: 0; padding: 0; list-style: none; }
         animation: hero-breathe 5s ease-in-out infinite;
       }
 @keyframes hero-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
-/* ---------- Sections ---------- */
-section.work { padding: 96px 0; }
-section.band { background: var(--sky-tint); }
-.sec-head { text-align: center; margin-bottom: 48px; }
-.sec-head h2 { font-size: 32px; line-height: 1.2; letter-spacing: 0.02em; }
-.sec-head .rule { width: 88px; height: 2px; background: var(--gold); margin: 16px auto 0; }
-/* ---------- Lead: what you get ---------- */
-.lead { padding: 96px 0; text-align: center; }
-.hero-get { max-width: 640px; margin: 0 auto; text-align: left; }
-.hero-get .get-lead { font-family: "Playfair Display", serif; font-weight: 600; font-size: 22px; line-height: 1.5; letter-spacing: 0.02em; margin-bottom: 16px; }
-/* Gold-marked lists */
-.ticks li { position: relative; padding-left: 32px; margin-bottom: 16px; }
+/* ---------- The rooms ---------- */
+main { padding-bottom: 64px; }
+main section { margin-top: 52px; }
+.sec-head { text-align: left; margin-bottom: 24px; }
+.sec-head h2 { font-size: 32px; line-height: 1.12; letter-spacing: -0.01em; }
+.sec-head .sec-intro { font-size: 20px; line-height: 1.5; color: var(--text-soft); max-width: 44em; margin: 8px 0 0; }
+.card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+      }
+.card p { color: var(--text-soft); }
+/* The first room: the lead card */
+.lead-card .get-lead { font-weight: 700; font-size: 20px; line-height: 1.5; color: var(--ink); margin-bottom: 16px; }
+.ticks li { position: relative; padding-left: 32px; margin-bottom: 16px; color: var(--text-soft); }
 .ticks li:last-child { margin-bottom: 0; }
 .ticks li::before {
         content: ""; position: absolute; left: 0; top: 0.55em;
         width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
       }
-/* How it works */
-.steps { counter-reset: step; }
-.step { display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--line); }
-.step:first-child { padding-top: 0; }
-.step:last-child { border-bottom: none; padding-bottom: 0; }
-.step .disc {
-        width: 68px; height: 68px; border-radius: 50%;
-        background: var(--ink);
-        border: 2px solid var(--gold);
-        color: var(--ivory);
-        font-family: "Playfair Display", serif;
-        font-size: 26px; font-weight: 600;
-        display: flex; align-items: center; justify-content: center;
+/* The path room: the step layer cards */
+.layer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.layer-card {
+        background: var(--card); border: 1px solid var(--line);
+        border-top: 6px solid var(--ink);
+        border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
       }
-.step .step-text { font-size: 18px; color: var(--ink); margin: 0; align-self: center; }
-/* The deal in one line */
+.layer-card .num { font-family: "Newsreader", serif; font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--ink); margin-bottom: 8px; }
+.layer-card p { color: var(--text-soft); margin: 0; }
+/* The heart room: the deal panel */
+.deal-panel {
+        background: var(--ink); color: var(--ivory);
+        border-radius: 22px; padding: 28px; box-shadow: var(--shadow);
+      }
 .deal-line {
-        font-family: "Playfair Display", serif; font-weight: 600;
-        font-size: 32px; line-height: 1.2; letter-spacing: 0.02em;
-        text-align: center; max-width: 768px; margin: 0 auto;
+        font-family: "Newsreader", serif; font-weight: 700;
+        font-size: 32px; line-height: 1.12; letter-spacing: -0.01em;
+        color: var(--ivory); margin: 0;
       }
-.deal-promise { text-align: center; font-size: 18px; max-width: 704px; margin: 32px auto 0; }
-/* What's the catch */
-.catch-intro { text-align: center; font-size: 22px; line-height: 1.5; margin-bottom: 48px; }
-.point { margin-bottom: 32px; }
-.point:last-child { margin-bottom: 0; }
-.point strong { color: var(--ink); }
-/* Capability lines */
-.capability { padding: 32px 0; border-bottom: 1px solid var(--line); }
-.capability:first-child { padding-top: 0; }
-.capability:last-child { border-bottom: none; padding-bottom: 0; }
-.capability p { font-size: 18px; margin: 0; }
+.deal-inset {
+        margin-top: 24px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 14px; padding: 16px;
+        color: var(--ivory); font-size: 18px; margin-bottom: 0;
+      }
+/* Card rows: the catch, the capability lines, what you get */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card-row .card p { margin: 0; }
 .capability .gold-rule { width: 56px; height: 2px; background: var(--gold); margin-bottom: 16px; }
-/* Comparison */
+.get-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.get-grid .card p { margin: 0; }
+/* The weighing room: the comparison */
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-.compare-card { background: var(--card); border: 1px solid var(--line); padding: 32px; }
+.compare-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; box-shadow: var(--shadow); }
 .compare-card p { margin: 0; }
 .compare-card.ink { background: var(--ink); color: var(--ivory); border: 2px solid var(--gold); }
-/* FAQ */
-.faq { max-width: 736px; margin: 0 auto; }
-.faq .qa { padding: 24px 0; border-bottom: 1px solid var(--line); }
-.faq .qa:first-child { padding-top: 0; }
-.faq .qa:last-child { border-bottom: none; padding-bottom: 0; }
-.faq h3 { font-family: "Inter", system-ui, sans-serif; font-size: 18px; line-height: 1.6; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 8px; }
-.faq p { color: var(--text-soft); margin: 0; }
+/* The fit room: the layer cards without numerals */
+.for-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+/* The owner's room */
+.behind-card { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; align-items: center; }
+.behind-card p { margin: 0; }
+.room-art { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.room-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The answers room: the question window */
+.faq-panel {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+      }
+.faq-panel .qa { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.faq-panel .qa:first-child { padding-top: 0; }
+.faq-panel .qa:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-panel h3 { font-family: "Libre Franklin", system-ui, sans-serif; font-size: 18px; line-height: 1.6; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); margin-bottom: 8px; }
+.faq-panel p { color: var(--text-soft); margin: 0; }
 @media (max-width: 900px) {
 .compare-grid { grid-template-columns: 1fr; }
+      }
+@media (max-width: 860px) {
+.hero-grid { grid-template-columns: 1fr; }
+.layer-grid { grid-template-columns: 1fr 1fr; }
+.for-grid { grid-template-columns: 1fr 1fr; }
+.card-row { grid-template-columns: 1fr; }
+.behind-card { grid-template-columns: 1fr; }
       }
 @media (max-width: 640px) {
 body { font-size: 16px; }
 .wrap { padding: 0 16px; }
-.masthead { padding: 32px 16px 0; }
+.masthead { padding: 32px 16px 20px; }
 .masthead .brand img { width: 120px; height: 120px; }
 .masthead .brand-name { font-size: 48px; }
 .gz-tabs { margin-top: 16px; }
-.gz-tabs ul { gap: 4px; }
-.gz-tabs a { font-size: 18px; padding: 16px; border-bottom-width: 4px; }
+.gz-tabs a { font-size: 18px; padding: 9px 14px; }
 .hero { padding: 48px 0; }
 .hero-headline { font-size: 40px; line-height: 1.15; }
 .hero-lead { font-size: 18px; margin-top: 16px; }
-.hero-frame { margin-top: 32px; }
 .hero-glow { top: 50%; width: 200px; height: 200px; }
-section.work { padding: 48px 0; }
-.lead { padding: 48px 0; }
-.sec-head { margin-bottom: 32px; }
+main section { margin-top: 48px; }
 .sec-head h2 { font-size: 26px; }
-.hero-get .get-lead { font-size: 19px; }
-.catch-intro { font-size: 19px; margin-bottom: 32px; }
+.sec-head .sec-intro { font-size: 19px; }
+.lead-card .get-lead { font-size: 19px; }
 .deal-line { font-size: 26px; }
-.deal-promise { margin-top: 24px; }
-.step { grid-template-columns: 56px 1fr; gap: 16px; padding: 24px 0; }
-.step .disc { width: 52px; height: 52px; font-size: 22px; }
-.step .step-text { font-size: 16px; }
-.capability { padding: 24px 0; }
-.capability p { font-size: 16px; }
+.deal-inset { font-size: 16px; }
+.get-grid { grid-template-columns: 1fr; }
 .compare-card { padding: 24px; }
-.faq h3 { font-size: 16px; }
+.faq-panel h3 { font-size: 16px; }
+      }
+@media (max-width: 480px) {
+.layer-grid { grid-template-columns: 1fr; }
+.for-grid { grid-template-columns: 1fr; }
       }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
@@ -254,27 +273,30 @@ html { scroll-behavior: auto; }
 
     <section class="hero">
       <div class="wrap">
-        <div class="hero-text">
-          <h1 class="hero-headline">One Super Agent that carries the work of a whole business.</h1>
-          <p class="hero-lead">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
-        </div>
-        <!-- The hero video slot: the Video and Media desk's hero piece
-             (landscape 1920 by 1080, MP4) stands here at the grid's full
-             width in a 16:9 frame. The hero plate of record is the
-             frame's poster and its fallback where the video cannot
-             play. The page expects the file at
-             /gate-zero/gate-zero-page-video.mp4 -->
-        <div class="hero-frame">
-          <video controls playsinline preload="metadata" poster="/gate-zero/gate-zero-hero-plate-v1.webp" aria-label="The Gate Zero hero video">
-            <source src="/gate-zero/gate-zero-page-video.mp4" type="video/mp4" />
-            <span class="hero-fallback">
-              <picture>
-                <source media="(max-width: 640px)" srcset="/gate-zero/gate-zero-hero-plate-phone-v1.webp" width="1080" height="1350" />
-                <img src="/gate-zero/gate-zero-hero-plate-v1.webp" alt="The Gate Zero mark, a golden gate of light on a deep blue field, with a Gate Sky glow behind it" width="2048" height="1152" />
-              </picture>
-            </span>
-          </video>
-          <span class="hero-glow" aria-hidden="true"></span>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <h1 class="hero-headline">One Super Agent that carries the work of a whole business.</h1>
+            <p class="hero-lead">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
+          </div>
+          <!-- The hero video window: the Video and Media desk's hero
+               piece (landscape 1920 by 1080, MP4) stands here at the
+               hero's right column in a 16:9 frame at radius 22px with
+               the 3px Gate Gold trim. The hero plate of record is the
+               frame's poster and its fallback where the video cannot
+               play. The page expects the file at
+               /gate-zero/gate-zero-page-video.mp4 -->
+          <div class="hero-frame">
+            <video controls playsinline preload="metadata" poster="/gate-zero/gate-zero-hero-plate-v1.webp" aria-label="The Gate Zero hero video">
+              <source src="/gate-zero/gate-zero-page-video.mp4" type="video/mp4" />
+              <span class="hero-fallback">
+                <picture>
+                  <source media="(max-width: 640px)" srcset="/gate-zero/gate-zero-hero-plate-phone-v1.webp" width="1080" height="1350" />
+                  <img src="/gate-zero/gate-zero-hero-plate-v1.webp" alt="The Gate Zero mark, a golden gate of light on a deep blue field, with a Gate Sky glow behind it" width="2048" height="1152" />
+                </picture>
+              </span>
+            </video>
+            <span class="hero-glow" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -282,10 +304,10 @@ html { scroll-behavior: auto; }
   <main>
     <section class="lead">
       <div class="wrap">
-        <div class="hero-get">
+        <div class="card lead-card">
           <p class="get-lead">What you get:</p>
           <ul class="ticks">
-            <li>Your own Super Agent, one agent that is yours alone.</li>
+            <li><strong>Your own Super Agent,</strong> one agent that is yours alone.</li>
             <li>A name and a personality you choose for it.</li>
             <li>A connection to the AI you already use.</li>
             <li>Every job shown to you with proof before it counts as done.</li>
@@ -299,41 +321,41 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="how-h">How it works</h2>
-          <div class="rule"></div>
         </div>
-        <div class="steps measure">
-        <div class="step">
-          <div class="disc">1</div>
-          <p class="step-text">You meet your Super Agent.</p>
+        <div class="layer-grid">
+        <div class="layer-card">
+          <div class="num">1</div>
+          <p>You meet your Super Agent.</p>
         </div>
-        <div class="step">
-          <div class="disc">2</div>
-          <p class="step-text">You give it a name and a personality, the ones you want your business to speak with.</p>
+        <div class="layer-card">
+          <div class="num">2</div>
+          <p>You give it a name and a personality, the ones you want your business to speak with.</p>
         </div>
-        <div class="step">
-          <div class="disc">3</div>
-          <p class="step-text">You connect it to the AI you already use, with a key that stays yours.</p>
+        <div class="layer-card">
+          <div class="num">3</div>
+          <p>You connect it to the AI you already use, with a key that stays yours.</p>
         </div>
-        <div class="step">
-          <div class="disc">4</div>
-          <p class="step-text">You give it an order in plain words, the way you would ask a person.</p>
+        <div class="layer-card">
+          <div class="num">4</div>
+          <p>You give it an order in plain words, the way you would ask a person.</p>
         </div>
-        <div class="step">
-          <div class="disc">5</div>
-          <p class="step-text">The work lands, and you see the proof of it, not just a claim that it happened.</p>
+        <div class="layer-card">
+          <div class="num">5</div>
+          <p>The work lands, and you see the proof of it, not just a claim that it happened.</p>
         </div>
         </div>
       </div>
     </section>
 
-    <section class="work band" aria-labelledby="deal-h">
+    <section class="work" aria-labelledby="deal-h">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="deal-h">The deal in one line</h2>
-          <div class="rule"></div>
         </div>
-        <p class="deal-line">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
-        <p class="deal-promise">Every order you give your Super Agent gets Gate Zero at full strength: every part of the system the job needs, nothing skipped, nothing held back.</p>
+        <div class="deal-panel">
+          <p class="deal-line">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
+          <p class="deal-inset">Every order you give your Super Agent gets Gate Zero at full strength: every part of the system the job needs, nothing skipped, nothing held back.</p>
+        </div>
       </div>
     </section>
 
@@ -341,13 +363,18 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="catch-h">What's the catch</h2>
-          <div class="rule"></div>
+          <p class="sec-intro">The hard questions, answered plainly.</p>
         </div>
-        <p class="catch-intro">The hard questions, answered plainly.</p>
-        <div class="narrow">
-        <p class="point"><strong>Who holds the connection?</strong> You do. Your Super Agent connects through your own key, and the key stays in your hands. Nothing about the connection is ours to keep.</p>
-        <p class="point"><strong>How do you know the work is real?</strong> Every piece of work is shown with proof: the claim, the destination it landed at, the evidence, and the name of the checker who read it there. A job that cannot show its proof does not count as done.</p>
-        <p class="point"><strong>What is not promised:</strong> no results are promised. No sales figures, no growth numbers, no outcomes stand on this page, because no honest page could stand behind them before the work exists. And this page is not a launch. Gate Zero is not live today; this page says what a Super Agent is, and the next step is a talk, not a switch you flip.</p>
+        <div class="card-row">
+        <div class="card">
+          <p><strong>Who holds the connection?</strong> You do. Your Super Agent connects through your own key, and the key stays in your hands. Nothing about the connection is ours to keep.</p>
+        </div>
+        <div class="card">
+          <p><strong>How do you know the work is real?</strong> Every piece of work is shown with proof: the claim, the destination it landed at, the evidence, and the name of the checker who read it there. A job that cannot show its proof does not count as done.</p>
+        </div>
+        <div class="card">
+          <p><strong>What is not promised:</strong> no results are promised. No sales figures, no growth numbers, no outcomes stand on this page, because no honest page could stand behind them before the work exists. And this page is not a launch. Gate Zero is not live today; this page says what a Super Agent is, and the next step is a talk, not a switch you flip.</p>
+        </div>
         </div>
       </div>
     </section>
@@ -356,18 +383,17 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="cap-h">Three plain capability lines</h2>
-          <div class="rule"></div>
         </div>
-        <div class="narrow">
-        <div class="capability">
+        <div class="card-row">
+        <div class="card capability">
           <div class="gold-rule"></div>
           <p>You never touch code. Not to set it up, not to run it, not ever.</p>
         </div>
-        <div class="capability">
+        <div class="card capability">
           <div class="gold-rule"></div>
           <p>You talk to it in plain words. Orders, questions, and corrections all go in the words you already use.</p>
         </div>
-        <div class="capability">
+        <div class="card capability">
           <div class="gold-rule"></div>
           <p>One agent carries every desk of the business. Writing, design, sales, support, planning, and the rest are jobs inside the one agent, not separate tools you run yourself.</p>
         </div>
@@ -375,18 +401,25 @@ html { scroll-behavior: auto; }
       </div>
     </section>
 
-    <section class="work band" aria-labelledby="get-h">
+    <section class="work" aria-labelledby="get-h">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="get-h">What you get</h2>
-          <div class="rule"></div>
         </div>
-        <ul class="ticks narrow">
-          <li>The Super Agent itself: one complete agent, with every job it carries.</li>
-          <li>A private room of your own: the place where you talk to your Super Agent, give it orders, and see the work and its proof. It is yours alone, and no other customer stands in it.</li>
-          <li>The connection for the AI you already use. MCP is the standard fitting that lets your Super Agent plug into the AI you already use and work with it as one.</li>
-          <li>Work shown with proof, every job, as section 4 describes.</li>
-        </ul>
+        <div class="get-grid">
+          <div class="card">
+            <p><strong>The Super Agent itself:</strong> one complete agent, with every job it carries.</p>
+          </div>
+          <div class="card">
+            <p><strong>A private room of your own:</strong> the place where you talk to your Super Agent, give it orders, and see the work and its proof. It is yours alone, and no other customer stands in it.</p>
+          </div>
+          <div class="card">
+            <p><strong>The connection for the AI you already use.</strong> MCP is the standard fitting that lets your Super Agent plug into the AI you already use and work with it as one.</p>
+          </div>
+          <div class="card">
+            <p>Work shown with proof, every job, as section 4 describes.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -394,7 +427,6 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="compare-h">A single-purpose tool, and a Super Agent</h2>
-          <div class="rule"></div>
         </div>
         <div class="compare-grid">
           <div class="compare-card">
@@ -411,24 +443,35 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="for-h">Who this is for</h2>
-          <div class="rule"></div>
         </div>
-        <ul class="ticks narrow">
-          <li>The owner doing the marketing, the writing, and the follow-up at night, after the day's real work.</li>
-          <li>The business with more work than hands, where good jobs wait because nobody has the hour.</li>
-          <li>The owner who has tried single tools and still carries all the joins between them.</li>
-          <li>The owner who wants work shown with proof, not reported with claims.</li>
-        </ul>
+        <div class="for-grid">
+          <div class="layer-card">
+            <p>The owner doing the marketing, the writing, and the follow-up at night, after the day's real work.</p>
+          </div>
+          <div class="layer-card">
+            <p>The business with more work than hands, where good jobs wait because nobody has the hour.</p>
+          </div>
+          <div class="layer-card">
+            <p>The owner who has tried single tools and still carries all the joins between them.</p>
+          </div>
+          <div class="layer-card">
+            <p>The owner who wants work shown with proof, not reported with claims.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="work band" aria-labelledby="behind-h">
+    <section class="work" aria-labelledby="behind-h">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="behind-h">Who is behind it</h2>
-          <div class="rule"></div>
         </div>
-        <p class="narrow">Gate Zero is built by Will, the owner of Follow Your Will. He built his Super Agent to run his own business, and he works with it every day: the store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the address at the foot of this page.</p>
+        <div class="card behind-card">
+          <div class="room-art">
+            <img src="/gate-zero/gate-zero-room-art-v1.png" alt="Painted owner's office room at night: one desk and one chair, a screen on the desk glowing Gate Sky, a lamp on the desk giving warm gold light, shelves and the tools of a working business along the wall, the rest of the room in deep ink shadow." width="1704" height="1278">
+          </div>
+          <p>Gate Zero is built by Will, the owner of Follow Your Will. He built his Super Agent to run his own business, and he works with it every day: the store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the address at the foot of this page.</p>
+        </div>
       </div>
     </section>
 
@@ -436,16 +479,15 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="faq-h">Questions, in plain words</h2>
-          <div class="rule"></div>
         </div>
-        <div class="faq">
+        <div class="faq-panel">
         <div class="qa">
           <h3>What is a Super Agent?</h3>
           <p>One complete AI agent that carries the jobs of a whole business, as section 7 describes. It is one agent, not a set of separate tools and not a staff of people.</p>
         </div>
         <div class="qa">
           <h3>Do I need to know code?</h3>
-          <p>No. You never touch code, and you talk to your Super Agent in plain words.</p>
+          <p><strong>No.</strong> You never touch code, and you talk to your Super Agent in plain words.</p>
         </div>
         <div class="qa">
           <h3>What happens to my data?</h3>
@@ -453,7 +495,7 @@ html { scroll-behavior: auto; }
         </div>
         <div class="qa">
           <h3>Who decides what goes out?</h3>
-          <p>You do. Nothing is sent, published, spent, or deleted without your approval.</p>
+          <p><strong>You do.</strong> Nothing is sent, published, spent, or deleted without your approval.</p>
         </div>
         <div class="qa">
           <h3>Can it make a mistake twice?</h3>
