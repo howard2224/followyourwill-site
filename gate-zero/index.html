@@ -130,7 +130,6 @@ strong { color: var(--ink); }
         box-shadow: var(--shadow);
         overflow: hidden;
       }
-.hero-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
 .hero-frame .hero-fallback { display: block; width: 100%; height: 100%; }
 .hero-frame .hero-fallback img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-glow {
@@ -187,6 +186,7 @@ main section { margin-top: 52px; }
       }
 /* Card rows: the catch, the capability lines, what you get */
 .card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card-row.two { grid-template-columns: repeat(2, 1fr); }
 .card-row .card p { margin: 0; }
 .capability .gold-rule { width: 56px; height: 2px; background: var(--gold); margin-bottom: 16px; }
 .get-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -221,6 +221,7 @@ main section { margin-top: 52px; }
 .layer-grid { grid-template-columns: 1fr 1fr; }
 .for-grid { grid-template-columns: 1fr 1fr; }
 .card-row { grid-template-columns: 1fr; }
+.card-row.two { grid-template-columns: 1fr; }
 .behind-card { grid-template-columns: 1fr; }
       }
 @media (max-width: 640px) {
@@ -276,25 +277,15 @@ html { scroll-behavior: auto; }
         <div class="hero-grid">
           <div class="hero-text">
             <h1 class="hero-headline">One Super Agent that carries the work of a whole business.</h1>
-            <p class="hero-lead">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
+            <p class="hero-lead">You already use an AI. Gate Zero gives it the reach of a whole business.</p>
           </div>
-          <!-- The hero video window: the Video and Media desk's hero
-               piece (landscape 1920 by 1080, MP4) stands here at the
-               hero's right column in a 16:9 frame at radius 22px with
-               the 3px Gate Gold trim. The hero plate of record is the
-               frame's poster and its fallback where the video cannot
-               play. The page expects the file at
-               /gate-zero/gate-zero-page-video.mp4 -->
           <div class="hero-frame">
-            <video controls playsinline preload="metadata" poster="/gate-zero/gate-zero-hero-plate-v1.webp" aria-label="The Gate Zero hero video">
-              <source src="/gate-zero/gate-zero-page-video.mp4" type="video/mp4" />
-              <span class="hero-fallback">
-                <picture>
-                  <source media="(max-width: 640px)" srcset="/gate-zero/gate-zero-hero-plate-phone-v1.webp" width="1080" height="1350" />
-                  <img src="/gate-zero/gate-zero-hero-plate-v1.webp" alt="The Gate Zero mark, a golden gate of light on a deep blue field, with a Gate Sky glow behind it" width="2048" height="1152" />
-                </picture>
-              </span>
-            </video>
+            <span class="hero-fallback">
+              <picture>
+                <source media="(max-width: 640px)" srcset="/gate-zero/gate-zero-hero-plate-phone-v1.webp" width="1080" height="1350" />
+                <img src="/gate-zero/gate-zero-hero-plate-v1.webp" alt="The Gate Zero mark, a golden gate of light on a deep blue field, with a Gate Sky glow behind it" width="2048" height="1152" />
+              </picture>
+            </span>
             <span class="hero-glow" aria-hidden="true"></span>
           </div>
         </div>
@@ -307,11 +298,11 @@ html { scroll-behavior: auto; }
         <div class="card lead-card">
           <p class="get-lead">What you get:</p>
           <ul class="ticks">
-            <li><strong>Your own Super Agent,</strong> one agent that is yours alone.</li>
-            <li>A name and a personality you choose for it.</li>
-            <li>A connection to the AI you already use.</li>
-            <li>Every job shown to you with proof before it counts as done.</li>
-            <li>Your approval before anything is sent, published, spent, or deleted.</li>
+            <li><strong>Your own Super Agent,</strong> yours alone.</li>
+            <li>A name and a personality you pick for it.</li>
+            <li>It connects to the AI you already use.</li>
+            <li>Every job comes back to you with proof before it counts as done.</li>
+            <li>You approve anything before it is sent, published, spent, or deleted.</li>
           </ul>
         </div>
       </div>
@@ -329,11 +320,11 @@ html { scroll-behavior: auto; }
         </div>
         <div class="layer-card">
           <div class="num">2</div>
-          <p>You give it a name and a personality, the ones you want your business to speak with.</p>
+          <p>You give it the name and the personality you want your business to speak with.</p>
         </div>
         <div class="layer-card">
           <div class="num">3</div>
-          <p>You connect it to the AI you already use, with a key that stays yours.</p>
+          <p>You connect it to the AI you already use. The key stays yours.</p>
         </div>
         <div class="layer-card">
           <div class="num">4</div>
@@ -341,7 +332,7 @@ html { scroll-behavior: auto; }
         </div>
         <div class="layer-card">
           <div class="num">5</div>
-          <p>The work lands, and you see the proof of it, not just a claim that it happened.</p>
+          <p>The work comes back with proof. You never have to take its word for it.</p>
         </div>
         </div>
       </div>
@@ -353,8 +344,8 @@ html { scroll-behavior: auto; }
           <h2 id="deal-h">The deal in one line</h2>
         </div>
         <div class="deal-panel">
-          <p class="deal-line">Gate Zero takes the AI a client already uses and gives it the reach of a whole business.</p>
-          <p class="deal-inset">Every order you give your Super Agent gets Gate Zero at full strength: every part of the system the job needs, nothing skipped, nothing held back.</p>
+          <p class="deal-line">You already use an AI. Gate Zero gives it the reach of a whole business.</p>
+          <p class="deal-inset">Every order you give your Super Agent gets Gate Zero at full strength. Every part of the system the job needs, nothing skipped, nothing held back.</p>
         </div>
       </div>
     </section>
@@ -363,17 +354,14 @@ html { scroll-behavior: auto; }
       <div class="wrap">
         <div class="sec-head">
           <h2 id="catch-h">What's the catch</h2>
-          <p class="sec-intro">The hard questions, answered plainly.</p>
+          <p class="sec-intro">The hard questions, answered in plain words.</p>
         </div>
-        <div class="card-row">
+        <div class="card-row two">
         <div class="card">
-          <p><strong>Who holds the connection?</strong> You do. Your Super Agent connects through your own key, and the key stays in your hands. Nothing about the connection is ours to keep.</p>
-        </div>
-        <div class="card">
-          <p><strong>How do you know the work is real?</strong> Every piece of work is shown with proof: the claim, the destination it landed at, the evidence, and the name of the checker who read it there. A job that cannot show its proof does not count as done.</p>
+          <p><strong>Who holds the connection?</strong> You do. Your Super Agent connects through your own key. The key stays in your hands, and nothing about the connection is ours to keep.</p>
         </div>
         <div class="card">
-          <p><strong>What is not promised:</strong> no results are promised. No sales figures, no growth numbers, no outcomes stand on this page, because no honest page could stand behind them before the work exists. And this page is not a launch. Gate Zero is not live today; this page says what a Super Agent is, and the next step is a talk, not a switch you flip.</p>
+          <p><strong>How do you know the work is real?</strong> Every job is shown with proof: what was claimed, where it landed, the evidence, and the name of the checker who read it there. If a job cannot show its proof, it does not count as done.</p>
         </div>
         </div>
       </div>
@@ -382,7 +370,7 @@ html { scroll-behavior: auto; }
     <section class="work" aria-labelledby="cap-h">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="cap-h">Three plain capability lines</h2>
+          <h2 id="cap-h">Three plain facts</h2>
         </div>
         <div class="card-row">
         <div class="card capability">
@@ -391,11 +379,11 @@ html { scroll-behavior: auto; }
         </div>
         <div class="card capability">
           <div class="gold-rule"></div>
-          <p>You talk to it in plain words. Orders, questions, and corrections all go in the words you already use.</p>
+          <p>You talk to it in plain words, the words you already use. Orders, questions, corrections, all of it.</p>
         </div>
         <div class="card capability">
           <div class="gold-rule"></div>
-          <p>One agent carries every desk of the business. Writing, design, sales, support, planning, and the rest are jobs inside the one agent, not separate tools you run yourself.</p>
+          <p>One agent carries every desk of the business. Writing, design, sales, support, planning, and the rest are jobs inside that one agent. They are not separate tools for you to run.</p>
         </div>
         </div>
       </div>
@@ -408,13 +396,13 @@ html { scroll-behavior: auto; }
         </div>
         <div class="get-grid">
           <div class="card">
-            <p><strong>The Super Agent itself:</strong> one complete agent, with every job it carries.</p>
+            <p><strong>The Super Agent itself.</strong> One complete agent, with every job it carries.</p>
           </div>
           <div class="card">
-            <p><strong>A private room of your own:</strong> the place where you talk to your Super Agent, give it orders, and see the work and its proof. It is yours alone, and no other customer stands in it.</p>
+            <p><strong>A private room of your own.</strong> That is where you talk to your Super Agent, give it orders, and see the work and the proof. It is yours alone. No other customer is ever in it.</p>
           </div>
           <div class="card">
-            <p><strong>The connection for the AI you already use.</strong> MCP is the standard fitting that lets your Super Agent plug into the AI you already use and work with it as one.</p>
+            <p><strong>The connection for the AI you already use.</strong> MCP is the standard fitting. It lets your Super Agent plug into the AI you already use and work with it as one.</p>
           </div>
           <div class="card">
             <p>Work shown with proof, every job, as section 4 describes.</p>
@@ -430,10 +418,10 @@ html { scroll-behavior: auto; }
         </div>
         <div class="compare-grid">
           <div class="compare-card">
-            <p>A single-purpose AI tool does one job. You pick it up for that job, you put it down, and you carry every join between the jobs yourself.</p>
+            <p>A single-purpose AI tool does one job. You pick it up, you put it down, and every join between the jobs is yours to carry.</p>
           </div>
           <div class="compare-card ink">
-            <p>A Super Agent is one mind carrying the whole business. The jobs hand off inside the one agent, under one name, with one memory of how your business runs. You give the order once, and you see the proof when it lands.</p>
+            <p>A Super Agent is one mind carrying the whole business. Inside it, the jobs hand off to each other, under one name, with one memory of how your business runs. You give the order once. You see the proof when it lands.</p>
           </div>
         </div>
       </div>
@@ -446,7 +434,7 @@ html { scroll-behavior: auto; }
         </div>
         <div class="for-grid">
           <div class="layer-card">
-            <p>The owner doing the marketing, the writing, and the follow-up at night, after the day's real work.</p>
+            <p>The owner who does the marketing, the writing, and the follow-up at night, after the day's real work is done.</p>
           </div>
           <div class="layer-card">
             <p>The business with more work than hands, where good jobs wait because nobody has the hour.</p>
@@ -470,7 +458,7 @@ html { scroll-behavior: auto; }
           <div class="room-art">
             <img src="/gate-zero/gate-zero-room-art-v1.png" alt="Painted owner's office room at night: one desk and one chair, a screen on the desk glowing Gate Sky, a lamp on the desk giving warm gold light, shelves and the tools of a working business along the wall, the rest of the room in deep ink shadow." width="1704" height="1278">
           </div>
-          <p>Gate Zero is built by Will, the owner of Follow Your Will. He built his Super Agent to run his own business, and he works with it every day: the store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the address at the foot of this page.</p>
+          <p>Gate Zero is built by Will, the owner of Follow Your Will. He built his own Super Agent first, to run his own business, and he works with it every day. The store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the address at the foot of this page.</p>
         </div>
       </div>
     </section>
@@ -483,7 +471,7 @@ html { scroll-behavior: auto; }
         <div class="faq-panel">
         <div class="qa">
           <h3>What is a Super Agent?</h3>
-          <p>One complete AI agent that carries the jobs of a whole business, as section 7 describes. It is one agent, not a set of separate tools and not a staff of people.</p>
+          <p>One complete AI agent that carries the jobs of a whole business, as section 7 describes. One agent, not a set of separate tools, and not a staff of people.</p>
         </div>
         <div class="qa">
           <h3>Do I need to know code?</h3>
@@ -499,15 +487,15 @@ html { scroll-behavior: auto; }
         </div>
         <div class="qa">
           <h3>Can it make a mistake twice?</h3>
-          <p>A Super Agent can make a mistake. When it does, the fault is traced to the instruction behind the work, the instruction is fixed, and the fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice.</p>
+          <p>It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice.</p>
         </div>
         <div class="qa">
           <h3>Is Gate Zero live now?</h3>
-          <p>No. This page is the plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page.</p>
+          <p>No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page.</p>
         </div>
         <div class="qa">
           <h3>What does it cost?</h3>
-          <p>No price stands on this page, on purpose. What a Super Agent costs depends on the business it is built for, and that is set in a talk, not printed here.</p>
+          <p>No price stands on this page, on purpose. The cost depends on the business it is built for, so it gets set in a talk, not printed here.</p>
         </div>
         </div>
       </div>
@@ -524,7 +512,7 @@ html { scroll-behavior: auto; }
       "name": "What is a Super Agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One complete AI agent that carries the jobs of a whole business, as section 7 describes. It is one agent, not a set of separate tools and not a staff of people."
+        "text": "One complete AI agent that carries the jobs of a whole business, as section 7 describes. One agent, not a set of separate tools, and not a staff of people."
       }
     },
     {
@@ -556,7 +544,7 @@ html { scroll-behavior: auto; }
       "name": "Can it make a mistake twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Super Agent can make a mistake. When it does, the fault is traced to the instruction behind the work, the instruction is fixed, and the fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice."
+        "text": "It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice."
       }
     },
     {
@@ -564,7 +552,7 @@ html { scroll-behavior: auto; }
       "name": "Is Gate Zero live now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. This page is the plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page."
+        "text": "No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page."
       }
     },
     {
@@ -572,7 +560,7 @@ html { scroll-behavior: auto; }
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No price stands on this page, on purpose. What a Super Agent costs depends on the business it is built for, and that is set in a talk, not printed here."
+        "text": "No price stands on this page, on purpose. The cost depends on the business it is built for, so it gets set in a talk, not printed here."
       }
     }
   ]
