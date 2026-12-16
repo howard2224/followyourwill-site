@@ -9,7 +9,7 @@
     <meta name="description" content="Gate Zero exists to give the owner of an owner-operated business the reach of a whole business in one agent, so the work the owner carries alone at night gets carried, with proof, and the owner approves anything that cannot be taken back." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
 :root {
         --sky: #6EC1E8;
@@ -31,13 +31,13 @@ body {
         margin: 0;
         background: var(--ivory);
         color: var(--ink);
-        font-family: "Inter", system-ui, sans-serif;
+        font-family: "Libre Franklin", system-ui, sans-serif;
         font-size: 1.0625rem;
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
       }
 img { display: block; max-width: 100%; }
-h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; margin: 0; }
+h1, h2, h3 { font-family: "Newsreader", serif; font-weight: 600; line-height: 1.25; margin: 0; }
 p { margin: 0 0 1.15em; }
 p:last-child { margin-bottom: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -47,7 +47,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Wordmark lockup ---------- */
 .lockup { display: inline-block; text-align: center; }
 .wordmark {
-        font-family: "Playfair Display", serif;
+        font-family: "Newsreader", serif;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-indent: 0.1em; /* optically re-centres the tracked wordmark */
@@ -75,7 +75,7 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
       }
 .masthead .brand { display: inline-flex; flex-direction: column; align-items: center; gap: 1.1rem; text-decoration: none; color: var(--ink); }
 .masthead .brand img { width: 10rem; height: 10rem; object-fit: contain; }
-.masthead .brand-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 0.06em; line-height: 1.2; }
+.masthead .brand-name { font-family: "Newsreader", serif; font-weight: 700; font-size: clamp(3rem, 8vw, 5rem); letter-spacing: 0.06em; line-height: 1.2; }
 /* ---------- Gate Zero tab bar, loud rebuild (Will's order, 2026-12-03 ~13:44 CT) ----------
    Structure from the tab bar and hero spec (design spec, 2026-12-03): the tabs
    stand on the masthead's Gate Sky field, the current tab is marked by a
@@ -94,7 +94,7 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
         border-bottom: 5px solid transparent;
       }
 .gz-tabs a:hover { border-bottom-color: var(--gold); background: rgba(255, 255, 255, 0.18); }
-.gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-tabs a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .gz-tabs a[aria-current="page"] {
         border-bottom-color: var(--gold);
         background: rgba(255, 255, 255, 0.28);
@@ -111,10 +111,10 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
       }
 /* ---------- Hero ---------- */
 .lead { padding: 3.2rem 0 4.5rem; text-align: center; }
-.lead .lead-headline { font-family: "Playfair Display", serif; font-weight: 600; line-height: 1.25; font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
+.lead .lead-headline { font-family: "Newsreader", serif; font-weight: 600; line-height: 1.25; font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: 0.02em; color: var(--ink); max-width: 52rem; margin: 0 auto; }
 .lead .hero-mark { width: min(11rem, 44vw); height: auto; margin: 2.4rem auto 0; }
 .hero-get { max-width: 40rem; margin: 2.8rem auto 0; text-align: left; }
-.hero-get .get-lead { font-family: "Playfair Display", serif; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.02em; margin-bottom: 1.1rem; }
+.hero-get .get-lead { font-family: "Newsreader", serif; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.02em; margin-bottom: 1.1rem; }
 /* Gold-marked lists */
 .ticks li { position: relative; padding-left: 1.7rem; margin-bottom: 0.75rem; }
 .ticks li:last-child { margin-bottom: 0; }
@@ -131,14 +131,14 @@ body::after { right: 0; border-left: 2px solid var(--gold); }
         background: var(--ink);
         border: 2px solid var(--gold);
         color: var(--ivory);
-        font-family: "Playfair Display", serif;
+        font-family: "Newsreader", serif;
         font-size: 1.55rem; font-weight: 600;
         display: flex; align-items: center; justify-content: center;
       }
 .step .step-text { font-size: 1.1rem; color: var(--ink); margin: 0; padding-top: 1.05rem; }
 /* The deal in one line */
 .deal-line {
-        font-family: "Playfair Display", serif; font-weight: 600;
+        font-family: "Newsreader", serif; font-weight: 600;
         font-size: clamp(1.5rem, 3.6vw, 2.15rem); line-height: 1.4; letter-spacing: 0.02em;
         text-align: center; max-width: 48rem; margin: 0 auto;
       }
@@ -199,12 +199,12 @@ html { scroll-behavior: auto; }
 @keyframes hero-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
 .hero-text { text-align: center; padding: 2.5rem 1.5rem 3.5rem; }
 .hero-headline {
-        font-family: "Playfair Display", serif; font-weight: 600;
+        font-family: "Newsreader", serif; font-weight: 600;
         font-size: 64px; line-height: 1.1; letter-spacing: 0.02em;
         color: var(--ink, #173F5F); max-width: 800px; margin: 0 auto;
       }
 .hero-lead {
-        font-family: "Inter", system-ui, sans-serif;
+        font-family: "Libre Franklin", system-ui, sans-serif;
         font-size: 20px; line-height: 1.5;
         color: var(--ink, #173F5F); max-width: 640px; margin: 20px auto 0;
       }
@@ -238,68 +238,6 @@ html { scroll-behavior: auto; }
 <meta property="og:url" content="https://followyourwill.com/gate-zero/mission/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://followyourwill.com/gate-zero/mission/">
-<!-- fyw-tabs-style:start -->
-<style>
-/* Follow Your Will tab bar. One component, identical on every page.
-   Reconciled 2026-12-03 to the design desk's Tab Bar and Hero Spec
-   (design spec, 2026-12-03), whose one-system rule governs the bar's styling
-   and structure: Gate Sky ground edge to edge, a 3px Gate Gold rule
-   along the bottom edge, the wordmark at the left (the mark placed
-   from the file of record, clipped to a circle, still), tabs in Inter
-   and Gate Ink, the active tab marked by a 3px gold underline only
-   (no fill, no gold text), the bar pinned at the top at full size on
-   scroll. Will's loud correction (2026-12-03 ~13:44 CT) governs the
-   tabs' size where the spec's quieter numbers and loud conflict:
-   20px Inter at weight 700 on desktop, targets the full height of the
-   bar, so the bar reads unmistakably as the page's main navigation.
-   On phone the bar takes its two rows (the wordmark row, then the
-   tabs); the seven house tabs wrap at full loud size inside the tab
-   row, nothing hidden, no hamburger, no sideways scroll. Every tab
-   stands identical in form; the only distinction any tab carries is
-   .is-current, the marking for the page a reader stands on.
-   Phone scroll cure, 2026-12-03 (Kali's website audit, second wave
-   item 4): on phone the seven tabs no longer wrap (they stood in
-   three rows at 390px). The tab row is one non-wrapping row under
-   the wordmark row, scrollable sideways, its right edge fading as
-   the cue that more tabs stand off-screen; the scrollbar is hidden.
-   The tabs' phone type (17px) and target height (48px) stand as
-   they stood. The same pass gives the brand mark a real alt text
-   (it stood empty), in apply_tab_bar.py's generator.
-   Wrap cure, 2026-12-03 (the relay's cure order ~14:36 CT, point 3;
-   Front-End's call: the seven tabs fit one row at desktop width at
-   the loud size): spacing only, the type untouched. Measured on the
-   standing bar, the wordmark and tabs together ran 1,193px against
-   the bar's 1,152px content width, an overflow of about 41px, so the
-   last tab dropped to a second line. The cure tightens three spacings:
-   the tabs' side padding 16px to 8px, the bar's side padding 24px to
-   20px, and the wordmark's mark-to-text gap 12px to 8px. The cured
-   bar measures about 1,077px inside a 1,160px content width, about
-   83px of slack at the 1200px container, one row at 1440 and 1280.
-   The phone form below stands untouched. */
-.fyw-tabs,.fyw-tabs *{box-sizing:border-box}
-.fyw-tabs{position:sticky;top:0;z-index:60;margin:0;padding:0;background:#6EC1E8;border-bottom:3px solid #C6A15B}
-.fyw-tabs-in{display:flex;align-items:stretch;max-width:1200px;min-height:72px;margin:0 auto;padding:0 20px}
-.fyw-brand{display:flex;align-items:center;gap:8px;margin:0;padding:0;text-decoration:none}
-.fyw-brand-mark{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
-.fyw-brand-text{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1;color:#173F5F;white-space:nowrap}
-.fyw-tab-row{display:flex;align-items:stretch;margin-left:auto}
-.fyw-tab{position:relative;display:flex;align-items:center;margin:0;padding:0 8px;font-family:'Inter',system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#173F5F;text-decoration:none;white-space:nowrap}
-.fyw-tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C6A15B;opacity:0}
-.fyw-tab:hover::after{opacity:1}
-.fyw-tab.is-current::after{opacity:1}
-.fyw-tab:focus-visible{outline:2px solid #173F5F;outline-offset:-2px}
-.fyw-brand:focus-visible{outline:2px solid #173F5F;outline-offset:2px}
-@media (max-width:760px){
-  .fyw-tabs-in{flex-wrap:wrap;padding:0 16px;min-height:0}
-  .fyw-brand{height:52px}
-  .fyw-brand-mark{width:28px;height:28px}
-  .fyw-brand-text{font-size:24px}
-  .fyw-tab-row{flex-wrap:nowrap;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
-  .fyw-tab-row::-webkit-scrollbar{display:none}
-  .fyw-tab{flex:0 0 auto;justify-content:center;min-height:48px;padding:0 10px;font-size:17px}
-}
-</style>
-<!-- fyw-tabs-style:end -->
 </head>
 <body>
     <header class="masthead">

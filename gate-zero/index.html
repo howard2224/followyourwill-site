@@ -99,7 +99,7 @@ strong { color: var(--ink); }
         border-radius: 999px;
       }
 .gz-tabs a:hover { background: rgba(255, 255, 255, 0.45); }
-.gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-tabs a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .gz-tabs a[aria-current="page"] {
         background: var(--ink);
         border-color: var(--ink);
@@ -258,6 +258,9 @@ html { scroll-behavior: auto; }
 .cta { background: var(--sky-tint); padding: 2rem 0; text-align: center; }
 .cta-button { display: inline-block; background: var(--ink-deep); color: var(--ivory); border: 2px solid var(--gold); padding: 0.75rem 1.5rem; font-weight: 700; text-decoration: none; }
 .cta-note { color: var(--text-soft); margin: 0.75rem 0 0; }
+.harness-steps { color: var(--text-soft); line-height: 1.6; padding-left: 1.5rem; }
+.harness-steps li { margin-bottom: 0.5rem; }
+.harness-close { color: var(--ink); font-weight: 700; }
 </style>
   </head>
   <body>
@@ -467,7 +470,22 @@ html { scroll-behavior: auto; }
       </div>
     </section>
 
-    <section class="work" aria-labelledby="faq-h">
+    <section class="work" aria-labelledby="harness-h">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="harness-h">How the harness works</h2>
+</div>
+<ol class="harness-steps">
+<li>An order comes in. Every request goes through one gate first.</li>
+<li>The gate routes it. The gate files a ledger row, picks the desk and skill for the words, and hands back the brief.</li>
+<li>The required skills load. Every brief ends with a short section naming the required skills, each with why, and the core rules and on-demand rules this job called for: ask before you send, post, spend or delete, and approve anything irreversible first.</li>
+<li>The program does the work. Nothing is trusted unless it went through the gate and is in the signed ledger.</li>
+<li>Checks and verification come before anything ships. Programs run a fact check of the work, an audit or risk check, and an external double check, and a check fails a report that leaves any required skill out.</li>
+</ol>
+<p class="harness-close">Nothing goes live until Will approves it.</p>
+</div>
+</section>
+<section class="work" aria-labelledby="faq-h">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="faq-h">Questions, in plain words</h2>
