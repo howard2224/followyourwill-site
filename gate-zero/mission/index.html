@@ -232,6 +232,9 @@ html { scroll-behavior: auto; }
 .gz-footer nav a { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 .gz-footer nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gz-footer .footer-copy { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(198, 161, 91, 0.4); color: var(--sky-highlight); font-size: 0.875rem; }
+/* No gap between the CTA band and the footer (GZ-2026-12-16-0018). */
+main { padding-bottom: 0; }
+footer.gz-footer { margin-top: 0; }
 </style>
   <meta property="og:image" content="https://followyourwill.com/gate-zero/gate-zero-share-og-v1.png">
 <meta property="og:image:width" content="1200">
