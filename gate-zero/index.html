@@ -99,7 +99,7 @@ strong { color: var(--ink); }
         border-radius: 999px;
       }
 .gz-tabs a:hover { background: rgba(255, 255, 255, 0.45); }
-.gz-tabs a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-tabs a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .gz-tabs a[aria-current="page"] {
         background: var(--ink);
         border-color: var(--ink);
@@ -254,7 +254,26 @@ main section { margin-top: 48px; }
 html { scroll-behavior: auto; }
 .hero-glow { animation: none; }
       }
-    </style>
+    
+.cta { background: var(--sky-tint); padding: 2rem 0; text-align: center; }
+.cta-button { display: inline-block; background: var(--ink-deep); color: var(--ivory); border: 2px solid var(--gold); padding: 0.75rem 1.5rem; font-weight: 700; text-decoration: none; }
+.cta-note { color: var(--text-soft); margin: 0.75rem 0 0; }
+.harness-steps { color: var(--text-soft); line-height: 1.6; padding-left: 1.5rem; }
+.harness-steps li { margin-bottom: 0.5rem; }
+.harness-close { color: var(--ink); font-weight: 700; }
+
+/* Footer (Will, 2026-12-16: "Site bottom is empty"). */
+.gz-footer { background: var(--ink-deep); color: var(--ivory); border-top: 4px solid var(--gold); padding: 2.5rem 1.25rem 2rem; text-align: center; }
+.gz-footer .footer-name { font-family: "Newsreader", serif; font-weight: 700; font-size: 1.75rem; letter-spacing: 0.04em; margin: 0; color: var(--ivory); }
+.gz-footer .footer-house { margin: 0.25rem 0 1.25rem; color: var(--gold-soft); font-size: 0.95rem; }
+.gz-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 1.25rem; }
+.gz-footer nav a { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.gz-footer nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-footer .footer-copy { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(198, 161, 91, 0.4); color: var(--sky-highlight); font-size: 0.875rem; }
+/* No gap between the CTA band and the footer (GZ-2026-12-16-0018). */
+main { padding-bottom: 0; }
+footer.gz-footer { margin-top: 0; }
+</style>
   </head>
   <body>
     <header class="masthead">
@@ -277,7 +296,8 @@ html { scroll-behavior: auto; }
         <div class="hero-grid">
           <div class="hero-text">
             <h1 class="hero-headline">One Super Agent that carries the work of a whole business.</h1>
-            <p class="hero-lead">You already use an AI. Gate Zero gives it the reach of a whole business.</p>
+            <p class="hero-lead">Gate Zero is an agent skills harness. It sends each order to the right program, lists every skill the job needs, and keeps a signed record of what ran.</p>
+<p class="hero-lead">You already use an AI. Gate Zero gives it the reach of a whole business.</p>
           </div>
           <div class="hero-frame">
             <span class="hero-fallback">
@@ -405,7 +425,7 @@ html { scroll-behavior: auto; }
             <p><strong>The connection for the AI you already use.</strong> MCP is the standard fitting. It lets your Super Agent plug into the AI you already use and work with it as one.</p>
           </div>
           <div class="card">
-            <p>Work shown with proof, every job, as section 4 describes.</p>
+            <p>Work shown with proof, every job.</p>
           </div>
         </div>
       </div>
@@ -456,14 +476,58 @@ html { scroll-behavior: auto; }
         </div>
         <div class="card behind-card">
           <div class="room-art">
-            <img src="/gate-zero/gate-zero-room-art-v1.png" alt="Painted owner's office room at night: one desk and one chair, a screen on the desk glowing Gate Sky, a lamp on the desk giving warm gold light, shelves and the tools of a working business along the wall, the rest of the room in deep ink shadow." width="1704" height="1278">
+            <img src="/gate-zero/gate-zero-room-art-v1.webp" alt="Painted owner's office room at night: one desk and one chair, a screen on the desk glowing Gate Sky, a lamp on the desk giving warm gold light, shelves and the tools of a working business along the wall, the rest of the room in deep ink shadow." width="1704" height="1278" loading="lazy">
           </div>
-          <p>Gate Zero is built by Will, the owner of Follow Your Will. He built his own Super Agent first, to run his own business, and he works with it every day. The store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the address at the foot of this page.</p>
+          <p>Gate Zero is built by Will, the owner of Follow Your Will. He built his own Super Agent first, to run his own business, and he works with it every day. The store, the channels, the news, and the writing all run through it. This page is his plain account of what it is. Questions reach him at the <a href="/contact/">Contact Us</a> page.</p>
         </div>
       </div>
     </section>
 
-    <section class="work" aria-labelledby="faq-h">
+    <section class="work" aria-labelledby="harness-h">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="harness-h">How the harness works</h2>
+</div>
+<ol class="harness-steps">
+<li>An order comes in. Every request goes through one gate first.</li>
+<li>The gate routes it. The gate files a ledger row, picks the desk and skill for the words, and hands back the brief.</li>
+<li>The required skills load. Every brief ends with a short section naming the required skills, each with why, and the core rules and on-demand rules this job called for: ask before you send, post, spend or delete, and approve anything irreversible first.</li>
+<li>The program does the work. Nothing is trusted unless it went through the gate and is in the signed ledger.</li>
+<li>Checks and verification come before anything ships. Programs run a fact check of the work, an audit or risk check, and an external double check, and a check fails a report that leaves any required skill out.</li>
+</ol>
+<p class="harness-close">Nothing goes live until Will approves it.</p>
+</div>
+</section>
+<section class="work" aria-labelledby="gives-h">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="gives-h">What the harness gives you</h2>
+</div>
+<ul class="ticks">
+<li>Every order is routed to the right program before any work starts.</li>
+<li>Every order is written to a signed, hash-chained log, so any edit or slipped-in row is found.</li>
+<li>A job is not done until its proof stands: the destination, the checks and a screenshot read-back.</li>
+<li>Five core rules ride with every job; the rest load only when the job calls for them.</li>
+<li>Each agent connects with its own key, and the server decides who sent the order.</li>
+</ul>
+<p><a href="/gate-zero/roster/">See every program on the Roster</a></p>
+</div>
+</section>
+<section class="work" aria-labelledby="pricing-h">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="pricing-h">Pricing (PROPOSED)</h2>
+</div>
+<ul class="ticks">
+<li>Workflow Map: $250, credited in full toward any build.</li>
+<li>Harness setup: $2,500 one-time.</li>
+<li>Shell rental: $500 a month.</li>
+<li>Hands-off job service: by quote.</li>
+</ul>
+<p>Prices are proposed and confirmed on your Workflow Map call.</p>
+</div>
+</section>
+<section class="work" aria-labelledby="faq-h">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="faq-h">Questions, in plain words</h2>
@@ -471,7 +535,7 @@ html { scroll-behavior: auto; }
         <div class="faq-panel">
         <div class="qa">
           <h3>What is a Super Agent?</h3>
-          <p>One complete AI agent that carries the jobs of a whole business, as section 7 describes. One agent, not a set of separate tools, and not a staff of people.</p>
+          <p>One complete AI agent that carries the jobs of a whole business. One agent, not a set of separate tools, and not a staff of people.</p>
         </div>
         <div class="qa">
           <h3>Do I need to know code?</h3>
@@ -487,21 +551,38 @@ html { scroll-behavior: auto; }
         </div>
         <div class="qa">
           <h3>Can it make a mistake twice?</h3>
-          <p>It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice.</p>
+          <p>It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent only makes the mistake once. You never have to teach it twice.</p>
         </div>
         <div class="qa">
           <h3>Is Gate Zero live now?</h3>
-          <p>No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page.</p>
+          <p>No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is the <a href="/contact/">Contact Us</a> page.</p>
         </div>
         <div class="qa">
           <h3>What does it cost?</h3>
-          <p>No price stands on this page, on purpose. The cost depends on the business it is built for, so it gets set in a talk, not printed here.</p>
+          <p>The proposed prices are in the pricing section on this page: Workflow Map $250, credited in full toward any build; harness setup $2,500 one-time; shell rental $500 a month; and hands-off job service by quote.</p>
         </div>
         </div>
       </div>
     </section>
-  </main>
+  <section class="cta">
+<div class="wrap">
+<a class="cta-button" href="/contact/">Start with your Workflow Map</a>
+<p class="cta-note">$250, credited in full toward any build.</p>
+</div>
+</section>
+</main>
 
+<footer class="gz-footer">
+  <p class="footer-name">Gate Zero</p>
+  <p class="footer-house">A Follow Your Will company</p>
+  <nav aria-label="Footer">
+    <a href="/gate-zero/">Home</a>
+    <a href="/gate-zero/mission/">Mission</a>
+    <a href="/gate-zero/roster/">Roster</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <p class="footer-copy">&copy; 2026 Follow Your Will. All rights reserved.</p>
+</footer>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -512,7 +593,7 @@ html { scroll-behavior: auto; }
       "name": "What is a Super Agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One complete AI agent that carries the jobs of a whole business, as section 7 describes. One agent, not a set of separate tools, and not a staff of people."
+        "text": "One complete AI agent that carries the jobs of a whole business. One agent, not a set of separate tools, and not a staff of people."
       }
     },
     {
@@ -544,7 +625,7 @@ html { scroll-behavior: auto; }
       "name": "Can it make a mistake twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent that only makes the mistake once. You never have to teach it twice."
+        "text": "It can make a mistake. When it does, we trace the fault to the instruction behind the work and fix the instruction. The fix goes to every Super Agent we have ever placed. The agent only makes the mistake once. You never have to teach it twice."
       }
     },
     {
@@ -552,7 +633,7 @@ html { scroll-behavior: auto; }
       "name": "Is Gate Zero live now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is at the foot of this page."
+        "text": "No. This page is a plain account of what a Super Agent is. When you are ready to talk about one for your business, the address is the Contact Us page."
       }
     },
     {
@@ -560,7 +641,7 @@ html { scroll-behavior: auto; }
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No price stands on this page, on purpose. The cost depends on the business it is built for, so it gets set in a talk, not printed here."
+        "text": "The proposed prices are in the pricing section on this page: Workflow Map $250, credited in full toward any build; harness setup $2,500 one-time; shell rental $500 a month; and hands-off job service by quote."
       }
     }
   ]
