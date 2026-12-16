@@ -196,7 +196,7 @@ def main():
         check("A8", "home has a pricing section with the $250 Workflow Map and PROPOSED on every other price",
               False, "no pricing heading")
     else:
-        seg_html = pm.group(2)
+        seg_html = pm.group(0)  # heading counts: "Pricing (PROPOSED)"
         seg = re.sub(r"<[^>]+>", " ", seg_html)
         amounts = re.findall(r"\$\s?\d[\d,]*", seg)
         others = [a for a in amounts if a.replace(" ", "") != "$250"]
