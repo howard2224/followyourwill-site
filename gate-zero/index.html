@@ -261,6 +261,15 @@ html { scroll-behavior: auto; }
 .harness-steps { color: var(--text-soft); line-height: 1.6; padding-left: 1.5rem; }
 .harness-steps li { margin-bottom: 0.5rem; }
 .harness-close { color: var(--ink); font-weight: 700; }
+
+/* Footer (Will, 2026-12-16: "Site bottom is empty"). */
+.gz-footer { background: var(--ink-deep); color: var(--ivory); border-top: 4px solid var(--gold); padding: 2.5rem 1.25rem 2rem; text-align: center; }
+.gz-footer .footer-name { font-family: "Newsreader", serif; font-weight: 700; font-size: 1.75rem; letter-spacing: 0.04em; margin: 0; color: var(--ivory); }
+.gz-footer .footer-house { margin: 0.25rem 0 1.25rem; color: var(--gold-soft); font-size: 0.95rem; }
+.gz-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 1.25rem; }
+.gz-footer nav a { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.gz-footer nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gz-footer .footer-copy { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(198, 161, 91, 0.4); color: var(--sky-highlight); font-size: 0.875rem; }
 </style>
   </head>
   <body>
@@ -547,7 +556,7 @@ html { scroll-behavior: auto; }
         </div>
         <div class="qa">
           <h3>What does it cost?</h3>
-          <p>Proposed prices stand in the pricing section on this page. The cost depends on the business it is built for, so it gets set in a talk, not printed here.</p>
+          <p>The proposed prices are in the pricing section on this page: Workflow Map $250, credited in full toward any build; harness setup $2,500 one-time; shell rental $500 a month; and hands-off job service by quote.</p>
         </div>
         </div>
       </div>
@@ -560,6 +569,17 @@ html { scroll-behavior: auto; }
 </section>
 </main>
 
+<footer class="gz-footer">
+  <p class="footer-name">Gate Zero</p>
+  <p class="footer-house">A Follow Your Will company</p>
+  <nav aria-label="Footer">
+    <a href="/gate-zero/">Home</a>
+    <a href="/gate-zero/mission/">Mission</a>
+    <a href="/gate-zero/roster/">Roster</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <p class="footer-copy">&copy; 2026 Follow Your Will. All rights reserved.</p>
+</footer>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -618,7 +638,7 @@ html { scroll-behavior: auto; }
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Proposed prices stand in the pricing section on this page. The cost depends on the business it is built for, so it gets set in a talk, not printed here."
+        "text": "The proposed prices are in the pricing section on this page: Workflow Map $250, credited in full toward any build; harness setup $2,500 one-time; shell rental $500 a month; and hands-off job service by quote."
       }
     }
   ]
